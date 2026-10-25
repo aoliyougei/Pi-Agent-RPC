@@ -140,7 +140,7 @@ test("returns resync_required for stale and unknown cursors", async (t) => {
   }
 });
 
-test("disconnects a backpressured client instead of growing an unbounded queue", async () => {
+test("disconnects a slow client when the bounded pending queue overflows", async () => {
   const runtime = runtimeFixture();
   const { app, url } = await start(runtime);
   const address = new URL(url);
@@ -160,7 +160,7 @@ test("disconnects a backpressured client instead of growing an unbounded queue",
   socket.pause();
   await new Promise((resolve) => setTimeout(resolve, 10));
   const closed = new Promise((resolve) => socket.once("close", resolve));
-  for (let index = 0; index < 2_000; index += 1) runtime.emit({ type: "chunk", data: "x".repeat(4096) });
+  for (let index = 0; index < 4_000; index += 1) runtime.emit({ type: "chunk", data: "x".repeat(4096) });
   socket.resume();
   try {
     await Promise.race([

@@ -1,0 +1,2813 @@
+
+> pi-agent-rpc@0.4.1 test
+> npm test --workspace=@aoliyougei/pi-agent-contract && npm test --workspace=@aoliyougei/pi-web-agent-server
+
+
+> @aoliyougei/pi-agent-contract@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: accepts every current Agent command discriminant
+ok 1 - accepts every current Agent command discriminant
+  ---
+  duration_ms: 4.034069
+  type: 'test'
+  ...
+# Subtest: rejects unknown commands, missing fields, invalid images, and prototype keys
+ok 2 - rejects unknown commands, missing fields, invalid images, and prototype keys
+  ---
+  duration_ms: 2.225128
+  type: 'test'
+  ...
+# Subtest: parses new-session startup fields separately from its command
+ok 3 - parses new-session startup fields separately from its command
+  ---
+  duration_ms: 2.197827
+  type: 'test'
+  ...
+# Subtest: exports the exact v1 protocol contract
+ok 4 - exports the exact v1 protocol contract
+  ---
+  duration_ms: 3.380128
+  type: 'test'
+  ...
+# Subtest: accepts a complete compatible agent version without coercion
+ok 5 - accepts a complete compatible agent version without coercion
+  ---
+  duration_ms: 0.531716
+  type: 'test'
+  ...
+# Subtest: rejects malformed and protocol-incompatible agent versions
+ok 6 - rejects malformed and protocol-incompatible agent versions
+  ---
+  duration_ms: 1.248433
+  type: 'test'
+  ...
+# Subtest: accepts optional project discovery and unknown future capabilities without requiring them
+ok 7 - accepts optional project discovery and unknown future capabilities without requiring them
+  ---
+  duration_ms: 0.38557
+  type: 'test'
+  ...
+# Subtest: builds the stable network error envelope
+ok 8 - builds the stable network error envelope
+  ---
+  duration_ms: 0.359043
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 127.366434
+
+> @aoliyougei/pi-web-agent-server@0.4.1 test
+> node --experimental-strip-types --test "test/**/*.test.mjs"
+
+TAP version 13
+# Subtest: serves authenticated Agent create, command, state, and running routes
+ok 1 - serves authenticated Agent create, command, state, and running routes
+  ---
+  duration_ms: 96.891779
+  type: 'test'
+  ...
+# Subtest: routes set_tools through the adapter and marks rejected prompts
+ok 2 - routes set_tools through the adapter and marks rejected prompts
+  ---
+  duration_ms: 25.765763
+  type: 'test'
+  ...
+# Subtest: deduplicates matching side-effect requests by request id
+ok 3 - deduplicates matching side-effect requests by request id
+  ---
+  duration_ms: 31.770352
+  type: 'test'
+  ...
+# Subtest: rejects malformed requests before opening or invoking a Runtime
+ok 4 - rejects malformed requests before opening or invoking a Runtime
+  ---
+  duration_ms: 26.531608
+  type: 'test'
+  ...
+# Subtest: returns bounded 404, 409, and 413 failures
+ok 5 - returns bounded 404, 409, and 413 failures
+  ---
+  duration_ms: 104.818246
+  type: 'test'
+  ...
+# Subtest: selector deletion rejects a busy session before invoking trash/unlink and rename releases transient manager
+ok 6 - selector deletion rejects a busy session before invoking trash/unlink and rename releases transient manager
+  ---
+  duration_ms: 69.008424
+  type: 'test'
+  ...
+# Subtest: original CLI with preload refuses an RPC-held session without modifying its bytes
+ok 7 - original CLI with preload refuses an RPC-held session without modifying its bytes
+  ---
+  duration_ms: 3188.221183
+  type: 'test'
+  ...
+# Subtest: real CLI owns its session while serving commands and SIGKILL releases the lease
+ok 8 - real CLI owns its session while serving commands and SIGKILL releases the lease
+  ---
+  duration_ms: 1494.089415
+  type: 'test'
+  ...
+# Subtest: loads an owner-only token and trims one trailing newline
+ok 9 - loads an owner-only token and trims one trailing newline
+  ---
+  duration_ms: 20.79735
+  type: 'test'
+  ...
+# Subtest: accepts a root-owned 0440 Kubernetes secret for runtime group 1000
+ok 10 - accepts a root-owned 0440 Kubernetes secret for runtime group 1000
+  ---
+  duration_ms: 5.556192
+  type: 'test'
+  ...
+# Subtest: rejects missing, empty, oversized, executable, and unsafe token files
+ok 11 - rejects missing, empty, oversized, executable, and unsafe token files
+  ---
+  duration_ms: 12.154205
+  type: 'test'
+  ...
+# Subtest: real custom component emits revisions, accepts stale input, and closes once
+ok 12 - real custom component emits revisions, accepts stale input, and closes once
+  ---
+  duration_ms: 11.780456
+  type: 'test'
+  ...
+# Subtest: rejects wrong ids, future revisions, malformed and oversized input before component execution
+ok 13 - rejects wrong ids, future revisions, malformed and oversized input before component execution
+  ---
+  duration_ms: 4.282421
+  type: 'test'
+  ...
+# Subtest: HTTP input is session-scoped and reconnect restores the latest full component frame
+ok 14 - HTTP input is session-scoped and reconnect restores the latest full component frame
+  ---
+  duration_ms: 4229.789129
+  type: 'test'
+  ...
+# Subtest: oversized component frames are closed without publishing unbounded lines
+ok 15 - oversized component frames are closed without publishing unbounded lines
+  ---
+  duration_ms: 8.012761
+  type: 'test'
+  ...
+# Subtest: projects message_update onto Pi 0.84's JSON/RPC delta shape
+ok 16 - projects message_update onto Pi 0.84's JSON/RPC delta shape
+  ---
+  duration_ms: 3.257194
+  type: 'test'
+  ...
+# Subtest: keeps tool identity on toolcall_start without sending the cumulative partial
+ok 17 - keeps tool identity on toolcall_start without sending the cumulative partial
+  ---
+  duration_ms: 0.605584
+  type: 'test'
+  ...
+# Subtest: refreshes late tool identity on toolcall_delta
+ok 18 - refreshes late tool identity on toolcall_delta
+  ---
+  duration_ms: 0.415827
+  type: 'test'
+  ...
+# Subtest: does not whitelist assistant delta event types
+ok 19 - does not whitelist assistant delta event types
+  ---
+  duration_ms: 0.286547
+  type: 'test'
+  ...
+# Subtest: rejects a malformed message_update without breaking the stream
+ok 20 - rejects a malformed message_update without breaking the stream
+  ---
+  duration_ms: 0.218919
+  type: 'test'
+  ...
+# Subtest: recognizes only the in-flight event already covered by a snapshot
+ok 21 - recognizes only the in-flight event already covered by a snapshot
+  ---
+  duration_ms: 0.519073
+  type: 'test'
+  ...
+# Subtest: keeps the existing event omissions and slim agent_end
+ok 22 - keeps the existing event omissions and slim agent_end
+  ---
+  duration_ms: 0.531578
+  type: 'test'
+  ...
+# Subtest: forwards tool execution progress without repeating tool arguments
+ok 23 - forwards tool execution progress without repeating tool arguments
+  ---
+  duration_ms: 0.273033
+  type: 'test'
+  ...
+# Subtest: serialized streaming traffic grows linearly with response length
+ok 24 - serialized streaming traffic grows linearly with response length
+  ---
+  duration_ms: 1.123844
+  type: 'test'
+  ...
+# Subtest: serialized tool-input traffic grows linearly with write content
+ok 25 - serialized tool-input traffic grows linearly with write content
+  ---
+  duration_ms: 1.461775
+  type: 'test'
+  ...
+# Subtest: atomically replaces a file with restrictive permissions
+ok 26 - atomically replaces a file with restrictive permissions
+  ---
+  duration_ms: 7.088339
+  type: 'test'
+  ...
+# Subtest: keeps the destination and removes the temporary file when replacement fails
+ok 27 - keeps the destination and removes the temporary file when replacement fails
+  ---
+  duration_ms: 1.648551
+  type: 'test'
+  ...
+# Subtest: accepts only pi bash logs directly inside the configured temp directory
+ok 28 - accepts only pi bash logs directly inside the configured temp directory
+  ---
+  duration_ms: 61.815171
+  type: 'test'
+  ...
+# Subtest: reads small output and rejects oversized inline output before buffering it
+ok 29 - reads small output and rejects oversized inline output before buffering it
+  ---
+  duration_ms: 16.343296
+  type: 'test'
+  ...
+# Subtest: rejects symbolic links when opening bash output
+ok 30 - rejects symbolic links when opening bash output
+  ---
+  duration_ms: 5.108192
+  type: 'test'
+  ...
+# Subtest: Chat only disables optional resources but retains Pi context discovery
+ok 31 - Chat only disables optional resources but retains Pi context discovery
+  ---
+  duration_ms: 3.292521
+  type: 'test'
+  ...
+# Subtest: Chat only preserves Pi context-file order without filtering CLAUDE files
+ok 32 - Chat only preserves Pi context-file order without filtering CLAUDE files
+  ---
+  duration_ms: 0.421213
+  type: 'test'
+  ...
+# Subtest: headless custom UI exposes stable terminal dimensions
+ok 33 - headless custom UI exposes stable terminal dimensions
+  ---
+  duration_ms: 4.027637
+  type: 'test'
+  ...
+# Subtest: headless custom UI supports plugin rendering and render requests
+ok 34 - headless custom UI supports plugin rendering and render requests
+  ---
+  duration_ms: 0.582435
+  type: 'test'
+  ...
+# Subtest: parseFrontmatter
+    # Subtest: accepts the same common fence variants as remark-frontmatter
+    ok 1 - accepts the same common fence variants as remark-frontmatter
+      ---
+      duration_ms: 9.304789
+      type: 'test'
+      ...
+    # Subtest: removes an empty or malformed fenced block from the returned body
+    ok 2 - removes an empty or malformed fenced block from the returned body
+      ---
+      duration_ms: 1.385865
+      type: 'test'
+      ...
+    # Subtest: leaves documents without a leading frontmatter block untouched
+    ok 3 - leaves documents without a leading frontmatter block untouched
+      ---
+      duration_ms: 0.209659
+      type: 'test'
+      ...
+    1..3
+ok 35 - parseFrontmatter
+  ---
+  duration_ms: 13.29158
+  type: 'suite'
+  ...
+# Subtest: frontmatter value formatting
+    # Subtest: does not recurse forever through YAML aliases
+    ok 1 - does not recurse forever through YAML aliases
+      ---
+      duration_ms: 1.218033
+      type: 'test'
+      ...
+    # Subtest: uses scalar titles and leaves structured titles for the metadata rows
+    ok 2 - uses scalar titles and leaves structured titles for the metadata rows
+      ---
+      duration_ms: 1.386182
+      type: 'test'
+      ...
+    1..2
+ok 36 - frontmatter value formatting
+  ---
+  duration_ms: 3.001019
+  type: 'suite'
+  ...
+# Subtest: parses null-delimited Git status entries including renames
+ok 37 - parses null-delimited Git status entries including renames
+  ---
+  duration_ms: 65.397888
+  type: 'test'
+  ...
+# Subtest: classifies Git status for explorer badges
+ok 38 - classifies Git status for explorer badges
+  ---
+  duration_ms: 1.866373
+  type: 'test'
+  ...
+# Subtest: configures HTTP_PROXY, HTTPS_PROXY, and NO_PROXY for global fetch
+ok 39 - configures HTTP_PROXY, HTTPS_PROXY, and NO_PROXY for global fetch
+  ---
+  duration_ms: 293.841071
+  type: 'test'
+  ...
+# Subtest: calculates padded base64 byte lengths and rejects invalid data
+ok 40 - calculates padded base64 byte lengths and rejects invalid data
+  ---
+  duration_ms: 57.977633
+  type: 'test'
+  ...
+# Subtest: rejects invalid, oversized, and too many image attachments
+ok 41 - rejects invalid, oversized, and too many image attachments
+  ---
+  duration_ms: 83.170579
+  type: 'test'
+  ...
+# Subtest: builds protocol-appropriate model list URLs
+ok 42 - builds protocol-appropriate model list URLs
+  ---
+  duration_ms: 1.804638
+  type: 'test'
+  ...
+# Subtest: parses OpenAI, Anthropic, Google, and string model lists
+ok 43 - parses OpenAI, Anthropic, Google, and string model lists
+  ---
+  duration_ms: 2.534432
+  type: 'test'
+  ...
+# Subtest: resolves environment-backed headers without an API key
+ok 44 - resolves environment-backed headers without an API key
+  ---
+  duration_ms: 105.395992
+  type: 'test'
+  ...
+# Subtest: returns every available model when no patterns are configured
+ok 45 - returns every available model when no patterns are configured
+  ---
+  duration_ms: 3.927333
+  type: 'test'
+  ...
+# Subtest: expands provider globs alongside exact references (\#307)
+ok 46 - expands provider globs alongside exact references (\#307)
+  ---
+  duration_ms: 12.53595
+  type: 'test'
+  ...
+# Subtest: matches bare model id globs across providers without duplicates
+ok 47 - matches bare model id globs across providers without duplicates
+  ---
+  duration_ms: 1.89869
+  type: 'test'
+  ...
+# Subtest: includes each provider for an ambiguous bare model id and reports the SDK warning
+ok 48 - includes each provider for an ambiguous bare model id and reports the SDK warning
+  ---
+  duration_ms: 3.737727
+  type: 'test'
+  ...
+# Subtest: accepts provider-qualified and unique bare exact model ids
+ok 49 - accepts provider-qualified and unique bare exact model ids
+  ---
+  duration_ms: 0.901319
+  type: 'test'
+  ...
+# Subtest: pins both ambiguous providers without discarding the warning
+ok 50 - pins both ambiguous providers without discarding the warning
+  ---
+  duration_ms: 1.234542
+  type: 'test'
+  ...
+# Subtest: keeps literal slash and colon IDs distinct from provider prefixes and thinking suffixes
+ok 51 - keeps literal slash and colon IDs distinct from provider prefixes and thinking suffixes
+  ---
+  duration_ms: 1.18181
+  type: 'test'
+  ...
+# Subtest: keeps thinking-level suffixes out of the matched reference and reports them as pins
+ok 52 - keeps thinking-level suffixes out of the matched reference and reports them as pins
+  ---
+  duration_ms: 2.261372
+  type: 'test'
+  ...
+# Subtest: leaves models without a pinned thinking level unpinned
+ok 53 - leaves models without a pinned thinking level unpinned
+  ---
+  duration_ms: 2.48383
+  type: 'test'
+  ...
+# Subtest: reports patterns that match nothing but keeps the models that matched
+ok 54 - reports patterns that match nothing but keeps the models that matched
+  ---
+  duration_ms: 4.511804
+  type: 'test'
+  ...
+# Subtest: falls back to all available models when nothing matches at all
+ok 55 - falls back to all available models when nothing matches at all
+  ---
+  duration_ms: 1.892901
+  type: 'test'
+  ...
+# Subtest: selects the saved scoped default and applies its thinking pin
+ok 56 - selects the saved scoped default and applies its thinking pin
+  ---
+  duration_ms: 1.675811
+  type: 'test'
+  ...
+# Subtest: uses the saved default without creating a synthetic scope when unconfigured
+ok 57 - uses the saved default without creating a synthetic scope when unconfigured
+  ---
+  duration_ms: 0.322041
+  type: 'test'
+  ...
+# Subtest: uses resolver order when the saved default is outside the enabled scope
+ok 58 - uses resolver order when the saved default is outside the enabled scope
+  ---
+  duration_ms: 0.306846
+  type: 'test'
+  ...
+# Subtest: applies a requested scoped model pin unless thinking was explicitly overridden
+ok 59 - applies a requested scoped model pin unless thinking was explicitly overridden
+  ---
+  duration_ms: 0.595873
+  type: 'test'
+  ...
+# Subtest: rejects an explicit model outside the enabled scope
+ok 60 - rejects an explicit model outside the enabled scope
+  ---
+  duration_ms: 0.886883
+  type: 'test'
+  ...
+# Subtest: caches model data independently for each cwd
+ok 61 - caches model data independently for each cwd
+  ---
+  duration_ms: 2.728321
+  type: 'test'
+  ...
+# Subtest: shares one loader between concurrent requests for the same cwd
+ok 62 - shares one loader between concurrent requests for the same cwd
+  ---
+  duration_ms: 0.414653
+  type: 'test'
+  ...
+# Subtest: does not cache a stale load that finishes after invalidation
+ok 63 - does not cache a stale load that finishes after invalidation
+  ---
+  duration_ms: 0.542137
+  type: 'test'
+  ...
+# Subtest: retries after a model load fails
+ok 64 - retries after a model load fails
+  ---
+  duration_ms: 2.029281
+  type: 'test'
+  ...
+# Subtest: adds runtime errors without discarding available models
+ok 65 - adds runtime errors without discarding available models
+  ---
+  duration_ms: 1.003555
+  type: 'test'
+  ...
+# Subtest: uses a safe error for unexpected model load failures
+ok 66 - uses a safe error for unexpected model load failures
+  ---
+  duration_ms: 0.673541
+  type: 'test'
+  ...
+# Subtest: keeps SDK scratch input only for an in-flight snapshot
+ok 67 - keeps SDK scratch input only for an in-flight snapshot
+  ---
+  duration_ms: 2.49998
+  type: 'test'
+  ...
+# Subtest: preserves malformed tool argument diagnostics in completed and streaming messages
+ok 68 - preserves malformed tool argument diagnostics in completed and streaming messages
+  ---
+  duration_ms: 0.524625
+  type: 'test'
+  ...
+# Subtest: removes a client raw buffer when normalizing a completed message
+ok 69 - removes a client raw buffer when normalizing a completed message
+  ---
+  duration_ms: 0.316534
+  type: 'test'
+  ...
+# Subtest: toNativePath converts git's POSIX output to native separators
+ok 70 - toNativePath converts git's POSIX output to native separators
+  ---
+  duration_ms: 72.995482
+  type: 'test'
+  ...
+# Subtest: samePath ignores separator style and Windows case
+ok 71 - samePath ignores separator style and Windows case
+  ---
+  duration_ms: 2.510363
+  type: 'test'
+  ...
+# Subtest: toSlashPath normalizes to forward slashes
+ok 72 - toSlashPath normalizes to forward slashes
+  ---
+  duration_ms: 1.712348
+  type: 'test'
+  ...
+# Subtest: isWindowsAbsolutePath recognizes drive and UNC paths
+ok 73 - isWindowsAbsolutePath recognizes drive and UNC paths
+  ---
+  duration_ms: 1.739739
+  type: 'test'
+  ...
+# Subtest: PowerShell is opt-in on Windows and never selected on other platforms
+ok 74 - PowerShell is opt-in on Windows and never selected on other platforms
+  ---
+  duration_ms: 1.846627
+  type: 'test'
+  ...
+# Subtest: the setting preserves unrelated config and switches defaultTools both ways
+ok 75 - the setting preserves unrelated config and switches defaultTools both ways
+  ---
+  duration_ms: 12.083588
+  type: 'test'
+  ...
+# Subtest: enabling PowerShell adds it when a custom defaultTools list has no shell
+ok 76 - enabling PowerShell adds it when a custom defaultTools list has no shell
+  ---
+  duration_ms: 2.776752
+  type: 'test'
+  ...
+# Subtest: invalid defaultTools are rejected without overwriting the settings file
+ok 77 - invalid defaultTools are rejected without overwriting the settings file
+  ---
+  duration_ms: 3.245421
+  type: 'test'
+  ...
+# Subtest: sanitizes host variables using platform casing rules
+ok 78 - sanitizes host variables using platform casing rules
+  ---
+  duration_ms: 2.951141
+  type: 'test'
+  ...
+# Subtest: agent bash removes host variables while preserving SDK and user environment
+ok 79 - agent bash removes host variables while preserving SDK and user environment
+  ---
+  duration_ms: 59.21426
+  type: 'test'
+  ...
+# Subtest: agent bash reads current shell settings for every execution
+ok 80 - agent bash reads current shell settings for every execution
+  ---
+  duration_ms: 9.672177
+  type: 'test'
+  ...
+# Subtest: direct bash removes host variables and allows explicit project values
+ok 81 - direct bash removes host variables and allows explicit project values
+  ---
+  duration_ms: 49.113519
+  type: 'test'
+  ...
+# Subtest: direct bash preserves execution controls and streaming callbacks
+ok 82 - direct bash preserves execution controls and streaming callbacks
+  ---
+  duration_ms: 0.67927
+  type: 'test'
+  ...
+# Subtest: direct bash updates the platform PATH key
+ok 83 - direct bash updates the platform PATH key
+  ---
+  duration_ms: 0.488382
+  type: 'test'
+  ...
+# Subtest: a user extension keeps priority over the Pi Web fallback bash tool
+ok 84 - a user extension keeps priority over the Pi Web fallback bash tool
+  ---
+  duration_ms: 7.240268
+  type: 'test'
+  ...
+# Subtest: Windows project identity ignores full-path casing and separator style
+ok 85 - Windows project identity ignores full-path casing and separator style
+  ---
+  duration_ms: 59.82373
+  type: 'test'
+  ...
+# Subtest: Windows project identity handles UNC casing and separators
+ok 86 - Windows project identity handles UNC casing and separators
+  ---
+  duration_ms: 1.183359
+  type: 'test'
+  ...
+# Subtest: project identity preserves case on case-sensitive platforms
+ok 87 - project identity preserves case on case-sensitive platforms
+  ---
+  duration_ms: 1.087998
+  type: 'test'
+  ...
+# Subtest: selected project discovery unions globals and isolates A/B without settings
+ok 88 - selected project discovery unions globals and isolates A/B without settings
+  ---
+  duration_ms: 95.627527
+  type: 'test'
+  ...
+# Subtest: project cold lookup verifies scope even with primed path caches
+ok 89 - project cold lookup verifies scope even with primed path caches
+  ---
+  duration_ms: 6.763484
+  type: 'test'
+  ...
+# Subtest: missing project storage does not create directories or recurse
+ok 90 - missing project storage does not create directories or recurse
+  ---
+  duration_ms: 2.743201
+  type: 'test'
+  ...
+# Subtest: project scope rejects invalid, unselected and symlink escaping storage
+ok 91 - project scope rejects invalid, unselected and symlink escaping storage
+  ---
+  duration_ms: 4.006299
+  type: 'test'
+  ...
+# Subtest: inaccessible project storage fails instead of returning an empty success
+ok 92 - inaccessible project storage fails instead of returning an empty success # SKIP
+  ---
+  duration_ms: 0.525146
+  type: 'test'
+  ...
+# Subtest: a symlink working directory resolves without authorizing an escaping session directory
+ok 93 - a symlink working directory resolves without authorizing an escaping session directory
+  ---
+  duration_ms: 5.949268
+  type: 'test'
+  ...
+# Subtest: missing storage beneath an escaping .pi link is rejected, not treated as absent
+ok 94 - missing storage beneath an escaping .pi link is rejected, not treated as absent
+  ---
+  duration_ms: 1.740421
+  type: 'test'
+  ...
+# Subtest: duplicate headers reject lookup and list rather than selecting a cached winner
+ok 95 - duplicate headers reject lookup and list rather than selecting a cached winner
+  ---
+  duration_ms: 26.220608
+  type: 'test'
+  ...
+# Subtest: project discovery ignores malformed files, mismatched cwd and file symlinks
+ok 96 - project discovery ignores malformed files, mismatched cwd and file symlinks
+  ---
+  duration_ms: 24.690968
+  type: 'test'
+  ...
+# Subtest: attaches the first branch message preview to the contracted representative
+ok 97 - attaches the first branch message preview to the contracted representative
+  ---
+  duration_ms: 4.167203
+  type: 'test'
+  ...
+# Subtest: does not copy thinking or tool payloads from a compressed assistant label source
+ok 98 - does not copy thinking or tool payloads from a compressed assistant label source
+  ---
+  duration_ms: 1.008685
+  type: 'test'
+  ...
+# Subtest: carries previews through non-message roots in multi-root trees
+ok 99 - carries previews through non-message roots in multi-root trees
+  ---
+  duration_ms: 0.588598
+  type: 'test'
+  ...
+# Subtest: normalizes and bounds preview text and labels image-only messages
+ok 100 - normalizes and bounds preview text and labels image-only messages
+  ---
+  duration_ms: 0.47872
+  type: 'test'
+  ...
+# Subtest: does not copy unknown message roles into previews
+ok 101 - does not copy unknown message roles into previews
+  ---
+  duration_ms: 0.478712
+  type: 'test'
+  ...
+# Subtest: carries previews through the depth-limit flattening path
+ok 102 - carries previews through the depth-limit flattening path
+  ---
+  duration_ms: 2.349026
+  type: 'test'
+  ...
+# Subtest: linear sessions still project to root + leaf only
+ok 103 - linear sessions still project to root + leaf only
+  ---
+  duration_ms: 0.398808
+  type: 'test'
+  ...
+# Subtest: clean projects stay on the normal trusted load path
+ok 104 - clean projects stay on the normal trusted load path
+  ---
+  duration_ms: 12.743722
+  type: 'test'
+  ...
+# Subtest: project extensions execute only after the project is trusted
+ok 105 - project extensions execute only after the project is trusted
+  ---
+  duration_ms: 272.992963
+  type: 'test'
+  ...
+# Subtest: the reload resolver reads the latest persisted trust decision
+ok 106 - the reload resolver reads the latest persisted trust decision
+  ---
+  duration_ms: 5.045018
+  type: 'test'
+  ...
+# Subtest: detects exact external file paths referenced in session entries
+ok 107 - detects exact external file paths referenced in session entries
+  ---
+  duration_ms: 70.833418
+  type: 'test'
+  ...
+# Subtest: does not authorize sibling files by prefix match
+ok 108 - does not authorize sibling files by prefix match
+  ---
+  duration_ms: 0.529539
+  type: 'test'
+  ...
+# Subtest: authorizes full output only from a bash execution message
+ok 109 - authorizes full output only from a bash execution message
+  ---
+  duration_ms: 0.498876
+  type: 'test'
+  ...
+# Subtest: validates session ids before resolving session paths
+ok 110 - validates session ids before resolving session paths
+  ---
+  duration_ms: 0.44381
+  type: 'test'
+  ...
+# Subtest: normalizes Windows separators and casing for session identity
+ok 111 - normalizes Windows separators and casing for session identity
+  ---
+  duration_ms: 63.603996
+  type: 'test'
+  ...
+# Subtest: preserves case when session paths are case-sensitive
+ok 112 - preserves case when session paths are case-sensitive
+  ---
+  duration_ms: 0.421418
+  type: 'test'
+  ...
+# Subtest: sliceActiveBranch returns the most-recent `tail` ancestors, in time order
+ok 113 - sliceActiveBranch returns the most-recent `tail` ancestors, in time order
+  ---
+  duration_ms: 1.879157
+  type: 'test'
+  ...
+# Subtest: sliceActiveBranch walks from leaf back toward root, not forward
+ok 114 - sliceActiveBranch walks from leaf back toward root, not forward
+  ---
+  duration_ms: 1.175273
+  type: 'test'
+  ...
+# Subtest: sliceActiveBranch defaults to the last entry when leafId is null
+ok 115 - sliceActiveBranch defaults to the last entry when leafId is null
+  ---
+  duration_ms: 0.225552
+  type: 'test'
+  ...
+# Subtest: deep linear chain (5000 entries) slices without overflowing the stack
+ok 116 - deep linear chain (5000 entries) slices without overflowing the stack
+  ---
+  duration_ms: 11.1884
+  type: 'test'
+  ...
+# Subtest: buildSessionContext with tail returns only the tail window
+ok 117 - buildSessionContext with tail returns only the tail window
+  ---
+  duration_ms: 6.969743
+  type: 'test'
+  ...
+# Subtest: buildSessionContext without tail still returns the full chain
+ok 118 - buildSessionContext without tail still returns the full chain
+  ---
+  duration_ms: 0.326743
+  type: 'test'
+  ...
+# Subtest: buildSessionContext excludeLeaf pages upward without duplicating `before`
+ok 119 - buildSessionContext excludeLeaf pages upward without duplicating `before`
+  ---
+  duration_ms: 0.531411
+  type: 'test'
+  ...
+# Subtest: pagination stops before the root instead of returning it again
+ok 120 - pagination stops before the root instead of returning it again
+  ---
+  duration_ms: 1.864779
+  type: 'test'
+  ...
+# Subtest: pagination cursor follows the raw page boundary across compaction
+ok 121 - pagination cursor follows the raw page boundary across compaction
+  ---
+  duration_ms: 0.930908
+  type: 'test'
+  ...
+# Subtest: tail pagination preserves settings from earlier entries
+ok 122 - tail pagination preserves settings from earlier entries
+  ---
+  duration_ms: 0.87764
+  type: 'test'
+  ...
+# Subtest: buildSessionContext accepts a large tail and returns the whole chain
+ok 123 - buildSessionContext accepts a large tail and returns the whole chain
+  ---
+  duration_ms: 15.659753
+  type: 'test'
+  ...
+# Subtest: real sessions may store assistant content as a string (deferThinking guard)
+ok 124 - real sessions may store assistant content as a string (deferThinking guard)
+  ---
+  duration_ms: 0.442475
+  type: 'test'
+  ...
+# Subtest: session stats cover the full file independently of the displayed tail
+ok 125 - session stats cover the full file independently of the displayed tail
+  ---
+  duration_ms: 0.889986
+  type: 'test'
+  ...
+# Subtest: renders the SDK compaction-aware context with aligned entry IDs
+ok 126 - renders the SDK compaction-aware context with aligned entry IDs
+  ---
+  duration_ms: 2.860695
+  type: 'test'
+  ...
+# Subtest: uses only the latest compaction on the active path
+ok 127 - uses only the latest compaction on the active path
+  ---
+  duration_ms: 0.657129
+  type: 'test'
+  ...
+# Subtest: uses the selected leaf's path before a later compaction
+ok 128 - uses the selected leaf's path before a later compaction
+  ---
+  duration_ms: 0.270759
+  type: 'test'
+  ...
+# Subtest: returns an empty context for a null leaf
+ok 129 - returns an empty context for a null leaf
+  ---
+  duration_ms: 0.238105
+  type: 'test'
+  ...
+# Subtest: defers historical thinking without changing live-session content
+ok 130 - defers historical thinking without changing live-session content
+  ---
+  duration_ms: 0.440157
+  type: 'test'
+  ...
+# Subtest: does not defer empty historical thinking blocks
+ok 131 - does not defer empty historical thinking blocks
+  ---
+  duration_ms: 0.315386
+  type: 'test'
+  ...
+# Subtest: defers only base64 images from historical tool results
+ok 132 - defers only base64 images from historical tool results
+  ---
+  duration_ms: 1.000836
+  type: 'test'
+  ...
+# Subtest: preserves hidden custom messages so the UI can render them collapsed
+ok 133 - preserves hidden custom messages so the UI can render them collapsed
+  ---
+  duration_ms: 0.234091
+  type: 'test'
+  ...
+# Subtest: preserves valid epoch timestamps on synthetic UI messages
+ok 134 - preserves valid epoch timestamps on synthetic UI messages
+  ---
+  duration_ms: 0.644657
+  type: 'test'
+  ...
+# Subtest: reads only a bounded session header, including headers larger than 4 KiB
+ok 135 - reads only a bounded session header, including headers larger than 4 KiB
+  ---
+  duration_ms: 2.606444
+  type: 'test'
+  ...
+# Subtest: returns null for malformed or unbounded session headers
+ok 136 - returns null for malformed or unbounded session headers
+  ---
+  duration_ms: 7.844699
+  type: 'test'
+  ...
+# Subtest: session listing reads subagent relations and terminal status without reopening full session files
+ok 137 - session listing reads subagent relations and terminal status without reopening full session files
+  ---
+  duration_ms: 49.740512
+  type: 'test'
+  ...
+# Subtest: keeps forward and reverse session path caches in sync
+ok 138 - keeps forward and reverse session path caches in sync
+  ---
+  duration_ms: 0.399269
+  type: 'test'
+  ...
+# Subtest: resolves a matching session header without a catalogue scan
+ok 139 - resolves a matching session header without a catalogue scan
+  ---
+  duration_ms: 9.866075
+  type: 'test'
+  ...
+# Subtest: does not resolve a parent path outside the default session storage
+ok 140 - does not resolve a parent path outside the default session storage
+  ---
+  duration_ms: 2.150252
+  type: 'test'
+  ...
+# Subtest: preserves project symlinks exposed by the session catalogue
+ok 141 - preserves project symlinks exposed by the session catalogue
+  ---
+  duration_ms: 8.514228
+  type: 'test'
+  ...
+# Subtest: rejects a targeted candidate with a mismatched header without trusting the catalogue
+ok 142 - rejects a targeted candidate with a mismatched header without trusting the catalogue
+  ---
+  duration_ms: 2.740833
+  type: 'test'
+  ...
+# Subtest: rejects duplicate header IDs instead of accepting a catalogue winner
+ok 143 - rejects duplicate header IDs instead of accepting a catalogue winner
+  ---
+  duration_ms: 4.419887
+  type: 'test'
+  ...
+# Subtest: forced session listing bypasses the fresh server cache
+ok 144 - forced session listing bypasses the fresh server cache
+  ---
+  duration_ms: 0.683755
+  type: 'test'
+  ...
+# Subtest: a scan invalidated in flight retries before returning to its caller
+ok 145 - a scan invalidated in flight retries before returning to its caller
+  ---
+  duration_ms: 0.522119
+  type: 'test'
+  ...
+# Subtest: disk sessions replace runtime snapshots with the same id
+ok 146 - disk sessions replace runtime snapshots with the same id
+  ---
+  duration_ms: 1.257479
+  type: 'test'
+  ...
+# Subtest: billed totals override estimated component sums without requiring a provider-origin flag
+ok 147 - billed totals override estimated component sums without requiring a provider-origin flag
+  ---
+  duration_ms: 2.342015
+  type: 'test'
+  ...
+# Subtest: empty or single-entry session yields zero
+ok 148 - empty or single-entry session yields zero
+  ---
+  duration_ms: 2.28018
+  type: 'test'
+  ...
+# Subtest: counts active gaps within a turn
+ok 149 - counts active gaps within a turn
+  ---
+  duration_ms: 0.302834
+  type: 'test'
+  ...
+# Subtest: drops human idle before the next user message
+ok 150 - drops human idle before the next user message
+  ---
+  duration_ms: 1.523586
+  type: 'test'
+  ...
+# Subtest: keeps compacted history and compaction time in append order
+ok 151 - keeps compacted history and compaction time in append order
+  ---
+  duration_ms: 0.313764
+  type: 'test'
+  ...
+# Subtest: counts work appended on every branch exactly once
+ok 152 - counts work appended on every branch exactly once
+  ---
+  duration_ms: 0.328651
+  type: 'test'
+  ...
+# Subtest: treats user-initiated bash as a boundary
+ok 153 - treats user-initiated bash as a boundary
+  ---
+  duration_ms: 0.212039
+  type: 'test'
+  ...
+# Subtest: ignores metadata without breaking the active interval
+ok 154 - ignores metadata without breaking the active interval
+  ---
+  duration_ms: 0.218782
+  type: 'test'
+  ...
+# Subtest: counts branch summaries and custom messages
+ok 155 - counts branch summaries and custom messages
+  ---
+  duration_ms: 0.353047
+  type: 'test'
+  ...
+# Subtest: skips invalid timestamps and ignores negative gaps
+ok 156 - skips invalid timestamps and ignores negative gaps
+  ---
+  duration_ms: 0.493014
+  type: 'test'
+  ...
+# Subtest: cleans common session title response wrappers
+ok 157 - cleans common session title response wrappers
+  ---
+  duration_ms: 4.08611
+  type: 'test'
+  ...
+# Subtest: rejects responses without a usable title
+ok 158 - rejects responses without a usable title
+  ---
+  duration_ms: 0.691887
+  type: 'test'
+  ...
+# Subtest: folds the title request into a trailing user message without mutating the source
+ok 159 - folds the title request into a trailing user message without mutating the source
+  ---
+  duration_ms: 1.167754
+  type: 'test'
+  ...
+# Subtest: leaves a completed conversation unchanged before adding the title turn
+ok 160 - leaves a completed conversation unchanged before adding the title turn
+  ---
+  duration_ms: 0.166282
+  type: 'test'
+  ...
+# Subtest: waits for the source reply before sending the title prompt
+ok 161 - waits for the source reply before sending the title prompt
+  ---
+  duration_ms: 3.991003
+  type: 'test'
+  ...
+# Subtest: generates a title when compaction removed all literal user messages
+ok 162 - generates a title when compaction removed all literal user messages
+  ---
+  duration_ms: 1.265524
+  type: 'test'
+  ...
+# Subtest: temporary title agent preserves the provider-facing prefix
+ok 163 - temporary title agent preserves the provider-facing prefix
+  ---
+  duration_ms: 0.709743
+  type: 'test'
+  ...
+# Subtest: keeps only tool calls with adjacent matching results
+ok 164 - keeps only tool calls with adjacent matching results
+  ---
+  duration_ms: 0.361935
+  type: 'test'
+  ...
+# Subtest: removes incomplete tool calls before invoking the title provider
+ok 165 - removes incomplete tool calls before invoking the title provider
+  ---
+  duration_ms: 1.530877
+  type: 'test'
+  ...
+# Subtest: a missing tool-selection entry identifies a legacy session
+ok 166 - a missing tool-selection entry identifies a legacy session
+  ---
+  duration_ms: 1.881329
+  type: 'test'
+  ...
+# Subtest: an empty selection is distinct from a missing selection
+ok 167 - an empty selection is distinct from a missing selection
+  ---
+  duration_ms: 1.325735
+  type: 'test'
+  ...
+# Subtest: the newest valid tool selection wins and invalid newer entries are ignored
+ok 168 - the newest valid tool selection wins and invalid newer entries are ignored
+  ---
+  duration_ms: 0.371876
+  type: 'test'
+  ...
+# Subtest: tool selections accept only built-in tools
+ok 169 - tool selections accept only built-in tools
+  ---
+  duration_ms: 1.027567
+  type: 'test'
+  ...
+# Subtest: appending a selection writes the versioned custom entry
+ok 170 - appending a selection writes the versioned custom entry
+  ---
+  duration_ms: 0.511779
+  type: 'test'
+  ...
+# Subtest: setDisableModelInvocation
+    # Subtest: adds the key after the opening fence when absent
+    ok 1 - adds the key after the opening fence when absent
+      ---
+      duration_ms: 12.027415
+      type: 'test'
+      ...
+    # Subtest: creates a frontmatter block when the file has none
+    ok 2 - creates a frontmatter block when the file has none
+      ---
+      duration_ms: 0.622502
+      type: 'test'
+      ...
+    # Subtest: replaces an explicit false value instead of adding a duplicate key
+    ok 3 - replaces an explicit false value instead of adding a duplicate key
+      ---
+      duration_ms: 2.610874
+      type: 'test'
+      ...
+    # Subtest: updates and removes indented quoted keys
+    ok 4 - updates and removes indented quoted keys
+      ---
+      duration_ms: 3.880511
+      type: 'test'
+      ...
+    # Subtest: rejects unsupported key formatting instead of silently succeeding
+    ok 5 - rejects unsupported key formatting instead of silently succeeding
+      ---
+      duration_ms: 2.799819
+      type: 'test'
+      ...
+    # Subtest: preserves CRLF line endings when updating or adding the key
+    ok 6 - preserves CRLF line endings when updating or adding the key
+      ---
+      duration_ms: 1.485549
+      type: 'test'
+      ...
+    # Subtest: keeps a single key when disabling an already-true skill
+    ok 7 - keeps a single key when disabling an already-true skill
+      ---
+      duration_ms: 1.714463
+      type: 'test'
+      ...
+    # Subtest: removes the key when disabling is turned off
+    ok 8 - removes the key when disabling is turned off
+      ---
+      duration_ms: 3.861293
+      type: 'test'
+      ...
+    # Subtest: removes the key when it is the last frontmatter line before the closing fence
+    ok 9 - removes the key when it is the last frontmatter line before the closing fence
+      ---
+      duration_ms: 1.551529
+      type: 'test'
+      ...
+    # Subtest: is a no-op when disabling is off and the key is absent
+    ok 10 - is a no-op when disabling is off and the key is absent
+      ---
+      duration_ms: 0.82649
+      type: 'test'
+      ...
+    # Subtest: preserves unrelated frontmatter formatting and body lines that mention the key
+    ok 11 - preserves unrelated frontmatter formatting and body lines that mention the key
+      ---
+      duration_ms: 2.539248
+      type: 'test'
+      ...
+    1..11
+ok 171 - setDisableModelInvocation
+  ---
+  duration_ms: 36.121436
+  type: 'suite'
+  ...
+# Subtest: uses the CLI global lock location
+ok 172 - uses the CLI global lock location
+  ---
+  duration_ms: 1.550446
+  type: 'test'
+  ...
+# Subtest: annotates only lock entries that exist in the matching Pi scope
+ok 173 - annotates only lock entries that exist in the matching Pi scope
+  ---
+  duration_ms: 10.351753
+  type: 'test'
+  ...
+# Subtest: ignores stale lock entries and malformed lock files
+ok 174 - ignores stale lock entries and malformed lock files
+  ---
+  duration_ms: 2.480417
+  type: 'test'
+  ...
+# Subtest: does not compare a project ref with the default skills.sh snapshot
+ok 175 - does not compare a project ref with the default skills.sh snapshot
+  ---
+  duration_ms: 2.027648
+  type: 'test'
+  ...
+# Subtest: compares a global lock version with the remote Git tree
+ok 176 - compares a global lock version with the remote Git tree
+  ---
+  duration_ms: 42.515254
+  type: 'test'
+  ...
+# Subtest: uses the repository hash for a root global skill
+ok 177 - uses the repository hash for a root global skill
+  ---
+  duration_ms: 0.875973
+  type: 'test'
+  ...
+# Subtest: compares a project lock version with the skills.sh snapshot
+ok 178 - compares a project lock version with the skills.sh snapshot
+  ---
+  duration_ms: 1.333785
+  type: 'test'
+  ...
+# Subtest: returns unsupported without making a remote request
+ok 179 - returns unsupported without making a remote request
+  ---
+  duration_ms: 0.586223
+  type: 'test'
+  ...
+# Subtest: returns a scoped error when the remote check fails
+ok 180 - returns a scoped error when the remote check fails
+  ---
+  duration_ms: 0.880551
+  type: 'test'
+  ...
+# Subtest: falls back to Git when the GitHub API is rate limited
+ok 181 - falls back to Git when the GitHub API is rate limited
+  ---
+  duration_ms: 0.710903
+  type: 'test'
+  ...
+# Subtest: builds Pi-only update commands for each scope
+ok 182 - builds Pi-only update commands for each scope
+  ---
+  duration_ms: 1.410526
+  type: 'test'
+  ...
+# Subtest: reuses one remote request for skills from the same GitHub source
+ok 183 - reuses one remote request for skills from the same GitHub source
+  ---
+  duration_ms: 3.511602
+  type: 'test'
+  ...
+# Subtest: defaults under /app/pi-cwd
+ok 184 - defaults under /app/pi-cwd
+  ---
+  duration_ms: 2.809075
+  type: 'test'
+  ...
+# Subtest: accepts an absolute configured root and rejects relative roots
+ok 185 - accepts an absolute configured root and rejects relative roots
+  ---
+  duration_ms: 0.834537
+  type: 'test'
+  ...
+# Subtest: keeps unix paths within root
+ok 186 - keeps unix paths within root
+  ---
+  duration_ms: 3.591267
+  type: 'test'
+  ...
+# Subtest: keeps windows paths within root
+ok 187 - keeps windows paths within root
+  ---
+  duration_ms: 0.413912
+  type: 'test'
+  ...
+# Subtest: rejects control characters and oversized remote paths
+ok 188 - rejects control characters and oversized remote paths
+  ---
+  duration_ms: 0.671795
+  type: 'test'
+  ...
+# Subtest: parses ls text into entries
+ok 189 - parses ls text into entries
+  ---
+  duration_ms: 2.630519
+  type: 'test'
+  ...
+# Subtest: white-lists read text
+ok 190 - white-lists read text
+  ---
+  duration_ms: 0.381554
+  type: 'test'
+  ...
+# Subtest: rejects unknown read content
+ok 191 - rejects unknown read content
+  ---
+  duration_ms: 0.42265
+  type: 'test'
+  ...
+# Subtest: bounds remote directory and file output
+ok 192 - bounds remote directory and file output
+  ---
+  duration_ms: 35.187432
+  type: 'test'
+  ...
+# Subtest: accepts only valid preview image data
+ok 193 - accepts only valid preview image data
+  ---
+  duration_ms: 0.567562
+  type: 'test'
+  ...
+# Subtest: returns null without state
+ok 194 - returns null without state
+  ---
+  duration_ms: 2.849602
+  type: 'test'
+  ...
+# Subtest: normalizes v1 unix bash
+ok 195 - normalizes v1 unix bash
+  ---
+  duration_ms: 0.82271
+  type: 'test'
+  ...
+# Subtest: accepts v2 unix and white-lists fields
+ok 196 - accepts v2 unix and white-lists fields
+  ---
+  duration_ms: 0.382092
+  type: 'test'
+  ...
+# Subtest: accepts windows paths
+ok 197 - accepts windows paths
+  ---
+  duration_ms: 0.479701
+  type: 'test'
+  ...
+# Subtest: latest local marker disables older ssh
+ok 198 - latest local marker disables older ssh
+  ---
+  duration_ms: 0.294772
+  type: 'test'
+  ...
+# Subtest: unknown latest version does not fall back
+ok 199 - unknown latest version does not fall back
+  ---
+  duration_ms: 0.251342
+  type: 'test'
+  ...
+# Subtest: invalid latest state does not fall back
+ok 200 - invalid latest state does not fall back
+  ---
+  duration_ms: 0.309265
+  type: 'test'
+  ...
+# Subtest: rejects invalid ports, control chars and platform shell mismatch
+ok 201 - rejects invalid ports, control chars and platform shell mismatch
+  ---
+  duration_ms: 0.359964
+  type: 'test'
+  ...
+# Subtest: local identity preserves existing project key
+ok 202 - local identity preserves existing project key
+  ---
+  duration_ms: 7.047916
+  type: 'test'
+  ...
+# Subtest: ssh identity separates the same local anchor
+ok 203 - ssh identity separates the same local anchor
+  ---
+  duration_ms: 0.668827
+  type: 'test'
+  ...
+# Subtest: persists explicit effective model and thinking defaults
+ok 204 - persists explicit effective model and thinking defaults
+  ---
+  duration_ms: 20.170195
+  type: 'test'
+  ...
+# Subtest: does not persist implicit scope selections
+ok 205 - does not persist implicit scope selections
+  ---
+  duration_ms: 5.9129
+  type: 'test'
+  ...
+# Subtest: does not persist a model when startup resolved a different model
+ok 206 - does not persist a model when startup resolved a different model
+  ---
+  duration_ms: 3.884277
+  type: 'test'
+  ...
+# Subtest: does not replace a reasoning default with off for a non-thinking model
+ok 207 - does not replace a reasoning default with off for a non-thinking model
+  ---
+  duration_ms: 5.279448
+  type: 'test'
+  ...
+# Subtest: integrated extension exposes the legacy-compatible tool names
+ok 208 - integrated extension exposes the legacy-compatible tool names
+  ---
+  duration_ms: 3.93662
+  type: 'test'
+  ...
+# Subtest: integrated extension registers no tools while its feature is disabled
+ok 209 - integrated extension registers no tools while its feature is disabled
+  ---
+  duration_ms: 1.49254
+  type: 'test'
+  ...
+# Subtest: Agent tool description lists enabled effective profiles and refreshes when its factory reloads
+ok 210 - Agent tool description lists enabled effective profiles and refreshes when its factory reloads
+  ---
+  duration_ms: 4.863072
+  type: 'test'
+  ...
+# Subtest: integrated extension removes a legacy extension that owns the same tools
+ok 211 - integrated extension removes a legacy extension that owns the same tools
+  ---
+  duration_ms: 1.624269
+  type: 'test'
+  ...
+# Subtest: integrated extension removes recognized legacy extensions with any reserved tool
+ok 212 - integrated extension removes recognized legacy extensions with any reserved tool
+  ---
+  duration_ms: 2.33264
+  type: 'test'
+  ...
+# Subtest: foreground Agent streams updates and returns the completed result
+ok 213 - foreground Agent streams updates and returns the completed result
+  ---
+  duration_ms: 0.897075
+  type: 'test'
+  ...
+# Subtest: foreground Agent reports startup and execution failures as tool errors
+ok 214 - foreground Agent reports startup and execution failures as tool errors
+  ---
+  duration_ms: 5.970304
+  type: 'test'
+  ...
+# Subtest: background Agent returns immediately and delegates one completion notification
+ok 215 - background Agent returns immediately and delegates one completion notification
+  ---
+  duration_ms: 1.16167
+  type: 'test'
+  ...
+# Subtest: get_subagent_result covers missing, running, completed, failed, and aborted runs
+ok 216 - get_subagent_result covers missing, running, completed, failed, and aborted runs
+  ---
+  duration_ms: 1.940759
+  type: 'test'
+  ...
+# Subtest: get_subagent_result wait honors abort signals
+ok 217 - get_subagent_result wait honors abort signals
+  ---
+  duration_ms: 3.047342
+  type: 'test'
+  ...
+# Subtest: steer_subagent returns success and runtime failures
+ok 218 - steer_subagent returns success and runtime failures
+  ---
+  duration_ms: 1.106434
+  type: 'test'
+  ...
+# Subtest: legacy preference leaves unrelated and partial-overlap extensions intact
+ok 219 - legacy preference leaves unrelated and partial-overlap extensions intact
+  ---
+  duration_ms: 0.2872
+  type: 'test'
+  ...
+# Subtest: loads cwd-relative UTF-8 files and formats them as delegated user input
+ok 220 - loads cwd-relative UTF-8 files and formats them as delegated user input
+  ---
+  duration_ms: 38.837312
+  type: 'test'
+  ...
+# Subtest: rejects files outside cwd, including symlink targets
+ok 221 - rejects files outside cwd, including symlink targets
+  ---
+  duration_ms: 13.034903
+  type: 'test'
+  ...
+# Subtest: rejects invalid UTF-8 and bounded input sets
+ok 222 - rejects invalid UTF-8 and bounded input sets
+  ---
+  duration_ms: 12.241346
+  type: 'test'
+  ...
+# Subtest: a tool-free subagent uses only its profile as the exact system prompt
+ok 223 - a tool-free subagent uses only its profile as the exact system prompt
+  ---
+  duration_ms: 2.407833
+  type: 'test'
+  ...
+# Subtest: a tool-enabled subagent retains inherited context in its appended system prompt
+ok 224 - a tool-enabled subagent retains inherited context in its appended system prompt
+  ---
+  duration_ms: 0.302065
+  type: 'test'
+  ...
+# Subtest: a resource-enabled tool-free subagent keeps the normal system prompt pipeline
+ok 225 - a resource-enabled tool-free subagent keeps the normal system prompt pipeline
+  ---
+  duration_ms: 0.42652
+  type: 'test'
+  ...
+# Subtest: subagent settings default the built-in extension to disabled
+ok 226 - subagent settings default the built-in extension to disabled
+  ---
+  duration_ms: 19.991096
+  type: 'test'
+  ...
+# Subtest: subagent settings persist both states and preserve unrelated fields
+ok 227 - subagent settings persist both states and preserve unrelated fields
+  ---
+  duration_ms: 11.586154
+  type: 'test'
+  ...
+# Subtest: damaged settings fail closed and are not overwritten
+ok 228 - damaged settings fail closed and are not overwritten
+  ---
+  duration_ms: 5.778485
+  type: 'test'
+  ...
+# Subtest: built-in profile IDs use lowercase kebab-case and read-only profiles cannot execute shell commands
+ok 229 - built-in profile IDs use lowercase kebab-case and read-only profiles cannot execute shell commands
+  ---
+  duration_ms: 5.501306
+  type: 'test'
+  ...
+# Subtest: override detection follows scope precedence case-insensitively
+ok 230 - override detection follows scope precedence case-insensitively
+  ---
+  duration_ms: 0.653329
+  type: 'test'
+  ...
+# Subtest: project profiles override built-ins and round-trip their runtime settings
+ok 231 - project profiles override built-ins and round-trip their runtime settings
+  ---
+  duration_ms: 39.177456
+  type: 'test'
+  ...
+# Subtest: legacy extension selectors are omitted from lightweight profile tools
+ok 232 - legacy extension selectors are omitted from lightweight profile tools
+  ---
+  duration_ms: 4.598409
+  type: 'test'
+  ...
+# Subtest: persisted subagent metadata reconstructs the final run
+ok 233 - persisted subagent metadata reconstructs the final run
+  ---
+  duration_ms: 0.598579
+  type: 'test'
+  ...
+# Subtest: persisted subagent resources restore the exact isolated prompt and tools
+ok 234 - persisted subagent resources restore the exact isolated prompt and tools
+  ---
+  duration_ms: 0.32414
+  type: 'test'
+  ...
+# Subtest: legacy subagent resource snapshots keep skills and extensions disabled
+ok 235 - legacy subagent resource snapshots keep skills and extensions disabled
+  ---
+  duration_ms: 0.273657
+  type: 'test'
+  ...
+# Subtest: extension tools are merged while subagent control tools stay excluded
+ok 236 - extension tools are merged while subagent control tools stay excluded
+  ---
+  duration_ms: 0.381172
+  type: 'test'
+  ...
+# Subtest: an empty tool selection round-trips without restoring default tools
+ok 237 - an empty tool selection round-trips without restoring default tools
+  ---
+  duration_ms: 9.035731
+  type: 'test'
+  ...
+# Subtest: saved profiles normalize runtime values and reject invalid settings
+ok 238 - saved profiles normalize runtime values and reject invalid settings
+  ---
+  duration_ms: 4.719113
+  type: 'test'
+  ...
+# Subtest: project profiles override workspace profiles and deletion restores the workspace version
+ok 239 - project profiles override workspace profiles and deletion restores the workspace version
+  ---
+  duration_ms: 6.814357
+  type: 'test'
+  ...
+# Subtest: global and project sources with the same name stay visible while project wins at runtime
+ok 240 - global and project sources with the same name stay visible while project wins at runtime
+  ---
+  duration_ms: 6.519364
+  type: 'test'
+  ...
+# Subtest: global profiles round-trip and deleting an override restores the built-in
+ok 241 - global profiles round-trip and deleting an override restores the built-in
+  ---
+  duration_ms: 3.687384
+  type: 'test'
+  ...
+# Subtest: disabled profiles cannot be resolved for execution
+ok 242 - disabled profiles cannot be resolved for execution
+  ---
+  duration_ms: 8.652684
+  type: 'test'
+  ...
+# Subtest: persisted runs distinguish interrupted, failed, aborted, and latest results
+ok 243 - persisted runs distinguish interrupted, failed, aborted, and latest results
+  ---
+  duration_ms: 0.472184
+  type: 'test'
+  ...
+# Subtest: project profile directories cannot escape cwd through symbolic links
+ok 244 - project profile directories cannot escape cwd through symbolic links
+  ---
+  duration_ms: 15.525829
+  type: 'test'
+  ...
+# Subtest: maps every tool preset to its built-in tools
+ok 245 - maps every tool preset to its built-in tools
+  ---
+  duration_ms: 2.859877
+  type: 'test'
+  ...
+# Subtest: recognizes presets while ignoring active custom tools
+ok 246 - recognizes presets while ignoring active custom tools
+  ---
+  duration_ms: 0.991841
+  type: 'test'
+  ...
+# Subtest: returns fresh tool arrays that callers can safely modify
+ok 247 - returns fresh tool arrays that callers can safely modify
+  ---
+  duration_ms: 0.275785
+  type: 'test'
+  ...
+# Subtest: recognizes PowerShell as the shell in standard presets
+ok 248 - recognizes PowerShell as the shell in standard presets
+  ---
+  duration_ms: 0.43558
+  type: 'test'
+  ...
+# Subtest: generates and persists VAPID keys when no state exists
+ok 249 - generates and persists VAPID keys when no state exists
+  ---
+  duration_ms: 3.299737
+  type: 'test'
+  ...
+# Subtest: reuses persisted VAPID keys
+ok 250 - reuses persisted VAPID keys
+  ---
+  duration_ms: 0.344586
+  type: 'test'
+  ...
+# Subtest: addSubscription upserts by endpoint and persists
+ok 251 - addSubscription upserts by endpoint and persists
+  ---
+  duration_ms: 0.449088
+  type: 'test'
+  ...
+# Subtest: addSubscription persists even after getVapidPublicKey already saved
+ok 252 - addSubscription persists even after getVapidPublicKey already saved
+  ---
+  duration_ms: 0.307784
+  type: 'test'
+  ...
+# Subtest: notifySessionComplete sends localized payloads with the session name
+ok 253 - notifySessionComplete sends localized payloads with the session name
+  ---
+  duration_ms: 1.498052
+  type: 'test'
+  ...
+# Subtest: notifySessionComplete falls back to the localized generic title
+ok 254 - notifySessionComplete falls back to the localized generic title
+  ---
+  duration_ms: 0.53105
+  type: 'test'
+  ...
+# Subtest: notifySessionComplete prunes subscriptions dropped by the push service
+ok 255 - notifySessionComplete prunes subscriptions dropped by the push service
+  ---
+  duration_ms: 1.123645
+  type: 'test'
+  ...
+# Subtest: localeText falls back to English for unknown locales
+ok 256 - localeText falls back to English for unknown locales
+  ---
+  duration_ms: 0.274402
+  type: 'test'
+  ...
+# Subtest: main and linked worktrees share one canonical project root
+ok 257 - main and linked worktrees share one canonical project root
+  ---
+  duration_ms: 255.145584
+  type: 'test'
+  ...
+# Subtest: contains every reviewed Agent runtime dependency
+ok 258 - contains every reviewed Agent runtime dependency
+  ---
+  duration_ms: 5.727573
+  type: 'test'
+  ...
+# Subtest: Agent runtime dependencies are package-local and framework-free
+ok 259 - Agent runtime dependencies are package-local and framework-free
+  ---
+  duration_ms: 8.600207
+  type: 'test'
+  ...
+# Subtest: assigns ordered IDs and stores immutable serialized payloads
+ok 260 - assigns ordered IDs and stores immutable serialized payloads
+  ---
+  duration_ms: 2.932362
+  type: 'test'
+  ...
+# Subtest: evicts to capacity and requires resync for stale or unknown cursors
+ok 261 - evicts to capacity and requires resync for stale or unknown cursors
+  ---
+  duration_ms: 0.552561
+  type: 'test'
+  ...
+# Subtest: a connection without a cursor starts live instead of replaying history
+ok 262 - a connection without a cursor starts live instead of replaying history
+  ---
+  duration_ms: 0.289507
+  type: 'test'
+  ...
+# (node:634) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: waits for drain, preserves replay/live order and never repeats the accepted frame
+ok 263 - waits for drain, preserves replay/live order and never repeats the accepted frame
+  ---
+  duration_ms: 13.459123
+  type: 'test'
+  ...
+# Subtest: repeated backpressure waits again without duplicating queued events
+ok 264 - repeated backpressure waits again without duplicating queued events
+  ---
+  duration_ms: 1.729045
+  type: 'test'
+  ...
+# Subtest: bounds pending frames by UTF-8 bytes and disconnects only on overflow
+ok 265 - bounds pending frames by UTF-8 bytes and disconnects only on overflow
+  ---
+  duration_ms: 94.381536
+  type: 'test'
+  ...
+# Subtest: allows exactly 8 MiB pending and disconnects on the next byte-bearing frame
+ok 266 - allows exactly 8 MiB pending and disconnects on the next byte-bearing frame
+  ---
+  duration_ms: 92.701544
+  type: 'test'
+  ...
+# Subtest: disconnects after 30 seconds without drain and skips blocked heartbeats
+ok 267 - disconnects after 30 seconds without drain and skips blocked heartbeats
+  ---
+  duration_ms: 2.55599
+  type: 'test'
+  ...
+# Subtest: drain cancels its deadline; a later backpressure episode gets a fresh deadline
+ok 268 - drain cancels its deadline; a later backpressure episode gets a fresh deadline
+  ---
+  duration_ms: 1.018279
+  type: 'test'
+  ...
+# Subtest: close releases pending frames, listeners and the drain deadline
+ok 269 - close releases pending frames, listeners and the drain deadline
+  ---
+  duration_ms: 0.860481
+  type: 'test'
+  ...
+# Subtest: error releases pending frames, listeners and the drain deadline
+ok 270 - error releases pending frames, listeners and the drain deadline
+  ---
+  duration_ms: 1.169102
+  type: 'test'
+  ...
+# Subtest: shutdown releases pending frames, listeners and the drain deadline
+ok 271 - shutdown releases pending frames, listeners and the drain deadline
+  ---
+  duration_ms: 2.174607
+  type: 'test'
+  ...
+# Subtest: synchronous write failure closes and releases the writer
+ok 272 - synchronous write failure closes and releases the writer
+  ---
+  duration_ms: 1.304773
+  type: 'test'
+  ...
+# Subtest: rejects invalid configured event-buffer capacities
+ok 273 - rejects invalid configured event-buffer capacities
+  ---
+  duration_ms: 3.233184
+  type: 'test'
+  ...
+# Subtest: sends heartbeat, connected snapshot, and current custom frames immediately
+ok 274 - sends heartbeat, connected snapshot, and current custom frames immediately
+  ---
+  duration_ms: 62.877841
+  type: 'test'
+  ...
+# Subtest: disconnects after N and replays N+1 onward exactly once
+ok 275 - disconnects after N and replays N+1 onward exactly once
+  ---
+  duration_ms: 4027.469222
+  type: 'test'
+  ...
+# Subtest: returns resync_required for stale and unknown cursors
+ok 276 - returns resync_required for stale and unknown cursors
+  ---
+  duration_ms: 22.850846
+  type: 'test'
+  ...
+# Subtest: disconnects a slow client when the bounded pending queue overflows
+ok 277 - disconnects a slow client when the bounded pending queue overflows
+  ---
+  duration_ms: 177.555131
+  type: 'test'
+  ...
+# Subtest: server shutdown removes the session capture subscription
+ok 278 - server shutdown removes the session capture subscription
+  ---
+  duration_ms: 9.55746
+  type: 'test'
+  ...
+# Subtest: ordinary dialogs round-trip once with method-specific response shapes
+ok 279 - ordinary dialogs round-trip once with method-specific response shapes
+  ---
+  duration_ms: 4.41557
+  type: 'test'
+  ...
+# Subtest: rejects wrong response shapes without settling the dialog
+ok 280 - rejects wrong response shapes without settling the dialog
+  ---
+  duration_ms: 3.672162
+  type: 'test'
+  ...
+# Subtest: timeout and abort remove pending dialogs and preserve default values
+ok 281 - timeout and abort remove pending dialogs and preserve default values
+  ---
+  duration_ms: 8.66704
+  type: 'test'
+  ...
+# Subtest: pending HTTP recovery is session-scoped and cancellation prevents execution
+ok 282 - pending HTTP recovery is session-scoped and cancellation prevents execution
+  ---
+  duration_ms: 81.332431
+  type: 'test'
+  ...
+# Subtest: fire-and-forget UI methods emit events but never become pending
+ok 283 - fire-and-forget UI methods emit events but never become pending
+  ---
+  duration_ms: 1.335061
+  type: 'test'
+  ...
+# Subtest: internal cwd browse lists only directories and reports its parent
+ok 284 - internal cwd browse lists only directories and reports its parent
+  ---
+  duration_ms: 47.716737
+  type: 'test'
+  ...
+# Subtest: internal cwd validation normalizes a directory and allows it for file access
+ok 285 - internal cwd validation normalizes a directory and allows it for file access
+  ---
+  duration_ms: 30.165544
+  type: 'test'
+  ...
+# Subtest: internal default cwd creates and allows the dated directory
+ok 286 - internal default cwd creates and allows the dated directory
+  ---
+  duration_ms: 8.878743
+  type: 'test'
+  ...
+# Subtest: internal files list, read and range-stream only an allowed real path
+ok 287 - internal files list, read and range-stream only an allowed real path
+  ---
+  duration_ms: 55.06609
+  type: 'test'
+  ...
+# Subtest: internal files render bounded DOCX previews and reject final symlink reads
+ok 288 - internal files render bounded DOCX previews and reject final symlink reads
+  ---
+  duration_ms: 204.800654
+  type: 'test'
+  ...
+# Subtest: internal files preserve metadata, preview limits, and replacement watch events
+ok 289 - internal files preserve metadata, preview limits, and replacement watch events
+  ---
+  duration_ms: 32.254974
+  type: 'test'
+  ...
+# Subtest: internal file index lists and searches an authorized real Git repository
+ok 290 - internal file index lists and searches an authorized real Git repository
+  ---
+  duration_ms: 30.79849
+  type: 'test'
+  ...
+# Subtest: internal upload validates names and conflict strategies before writing
+ok 291 - internal upload validates names and conflict strategies before writing
+  ---
+  duration_ms: 27.99092
+  type: 'test'
+  ...
+# Subtest: persisted bash output routing does not require a Runtime adapter
+ok 292 - persisted bash output routing does not require a Runtime adapter
+  ---
+  duration_ms: 8.661856
+  type: 'test'
+  ...
+# Subtest: Git subprocesses use fixed argv with time and output bounds
+ok 293 - Git subprocesses use fixed argv with time and output bounds
+  ---
+  duration_ms: 7.044794
+  type: 'test'
+  ...
+# Subtest: worktree lock selection includes nested live Sessions and rejects transient ones
+ok 294 - worktree lock selection includes nested live Sessions and rejects transient ones
+  ---
+  duration_ms: 1.689005
+  type: 'test'
+  ...
+# Subtest: worktree lock selection resolves symlinked Session cwds
+ok 295 - worktree lock selection resolves symlinked Session cwds
+  ---
+  duration_ms: 1.916362
+  type: 'test'
+  ...
+# Preparing worktree (new branch 'feature/locked')
+# Subtest: internal Git status and diff preserve rename and patch semantics
+ok 296 - internal Git status and diff preserve rename and patch semantics
+  ---
+  duration_ms: 123.417413
+  type: 'test'
+  ...
+# Preparing worktree (new branch 'feature/local-locked')
+# Subtest: worktree removal honors Sessions rooted below the target path
+ok 297 - worktree removal honors Sessions rooted below the target path
+  ---
+  duration_ms: 93.527795
+  type: 'test'
+  ...
+# Subtest: worktree removal locks project-local CLI sessions not known to the runtime
+ok 298 - worktree removal locks project-local CLI sessions not known to the runtime
+  ---
+  duration_ms: 61.552076
+  type: 'test'
+  ...
+# Subtest: internal worktrees reuse branches and require force for dirty removal
+ok 299 - internal worktrees reuse branches and require force for dirty removal
+  ---
+  duration_ms: 116.553223
+  type: 'test'
+  ...
+# Subtest: Agent owns API keys, type-aware deletion, and deduplicated provider listing
+ok 300 - Agent owns API keys, type-aware deletion, and deduplicated provider listing
+  ---
+  duration_ms: 84.01075
+  type: 'test'
+  ...
+# Subtest: models config masks API keys while preserving atomic whole-config saves
+ok 301 - models config masks API keys while preserving atomic whole-config saves
+  ---
+  duration_ms: 31.721553
+  type: 'test'
+  ...
+# Subtest: model listing, discovery, catalog, and connection testing stay inside Agent
+ok 302 - model listing, discovery, catalog, and connection testing stay inside Agent
+  ---
+  duration_ms: 515.307964
+  type: 'test'
+  ...
+# Subtest: OAuth SSE streams provider events and accepts manual input
+ok 303 - OAuth SSE streams provider events and accepts manual input
+  ---
+  duration_ms: 15.072614
+  type: 'test'
+  ...
+# Subtest: Pi 1.2 import locks the suffixed destination and preserves an existing file
+ok 304 - Pi 1.2 import locks the suffixed destination and preserves an existing file
+  ---
+  duration_ms: 10.777808
+  type: 'test'
+  ...
+# Subtest: exact prompts use Pi 1.2 system messages and survive request projection
+ok 305 - exact prompts use Pi 1.2 system messages and survive request projection
+  ---
+  duration_ms: 2.806751
+  type: 'test'
+  ...
+# Subtest: Pi rejects malformed complete tool arguments without invoking the tool and preserves the client diagnostic
+ok 306 - Pi rejects malformed complete tool arguments without invoking the tool and preserves the client diagnostic
+  ---
+  duration_ms: 9.415142
+  type: 'test'
+  ...
+# [pi-web] session_start dispatched to extensions for session 01a1726b-2813-73aa-bf65-e84ca7072ea3
+# [pi-web] session_start dispatched to extensions for session 01a1726b-29e1-73aa-bf65-e84f9550302d
+# Subtest: cold resume retains recorded extension removals and default-inactive tools
+ok 307 - cold resume retains recorded extension removals and default-inactive tools
+  ---
+  duration_ms: 535.237685
+  type: 'test'
+  ...
+# [pi-web] session_start dispatched to extensions for session 01a1726b-2a2f-73aa-bf65-e8511a0c4a84
+# Subtest: new explicit builtin selection preserves SDK extension activation defaults
+ok 308 - new explicit builtin selection preserves SDK extension activation defaults
+  ---
+  duration_ms: 62.947337
+  type: 'test'
+  ...
+# Subtest: persisted Chat only wins over browser startup preference
+ok 309 - persisted Chat only wins over browser startup preference
+  ---
+  duration_ms: 71.47131
+  type: 'test'
+  ...
+# Subtest: project history survives process restart and settings removal with cold SSE and prompt
+ok 310 - project history survives process restart and settings removal with cold SSE and prompt
+  ---
+  duration_ms: 4212.969378
+  type: 'test'
+  ...
+# Subtest: cold project detail and resources require validation but never a preceding LIST
+ok 311 - cold project detail and resources require validation but never a preceding LIST
+  ---
+  duration_ms: 139.992584
+  type: 'test'
+  ...
+# Subtest: command cwd is lookup metadata, not an SDK command field, and conflicts are stable
+ok 312 - command cwd is lookup metadata, not an SDK command field, and conflicts are stable
+  ---
+  duration_ms: 93.865616
+  type: 'test'
+  ...
+# [pi-web] session_start dispatched to extensions for session 01a1726b-2f9d-76d5-a0b3-54caf7753337
+# [pi-web] session_start dispatched to extensions for session 01a1726b-2f9e-76d5-a0b3-54cc997fd915
+# Subtest: parallel A/B lists and cold commands keep independent request scopes
+ok 313 - parallel A/B lists and cold commands keep independent request scopes
+  ---
+  duration_ms: 307.513038
+  type: 'test'
+  ...
+# [pi-web] session_start dispatched to extensions for session 01a1726b-30e2-76d5-a0b3-54ce199a75cc
+# Subtest: new sessions use settings; reopening and commands keep the original file and lease
+ok 314 - new sessions use settings; reopening and commands keep the original file and lease
+  ---
+  duration_ms: 222.960911
+  type: 'test'
+  ...
+# Subtest: LIST and commands reject a duplicate even when the original runtime is alive
+ok 315 - LIST and commands reject a duplicate even when the original runtime is alive
+  ---
+  duration_ms: 110.030271
+  type: 'test'
+  ...
+# Subtest: LIST rejects a global file colliding with a live runtime outside selected project
+ok 316 - LIST rejects a global file colliding with a live runtime outside selected project
+  ---
+  duration_ms: 81.014905
+  type: 'test'
+  ...
+# Subtest: a live project runtime cannot bypass a replaced session file header
+ok 317 - a live project runtime cannot bypass a replaced session file header
+  ---
+  duration_ms: 50.700689
+  type: 'test'
+  ...
+# Subtest: deduplicated command responses do not bypass a newly introduced ID conflict
+ok 318 - deduplicated command responses do not bypass a newly introduced ID conflict
+  ---
+  duration_ms: 41.656889
+  type: 'test'
+  ...
+# Subtest: project session delete does not read an out-of-scope parent header
+ok 319 - project session delete does not read an out-of-scope parent header
+  ---
+  duration_ms: 29.274601
+  type: 'test'
+  ...
+# Subtest: Agent owns push configuration and subscription persistence without exposing private keys
+ok 320 - Agent owns push configuration and subscription persistence without exposing private keys
+  ---
+  duration_ms: 83.97971
+  type: 'test'
+  ...
+# Subtest: Agent push subscription route rejects malformed and non-JSON requests before persistence
+ok 321 - Agent push subscription route rejects malformed and non-JSON requests before persistence
+  ---
+  duration_ms: 41.071299
+  type: 'test'
+  ...
+# Subtest: Agent push failures do not expose filesystem details
+ok 322 - Agent push failures do not expose filesystem details
+  ---
+  duration_ms: 14.217909
+  type: 'test'
+  ...
+# Subtest: destroys an extracted SessionRuntime through the registry contract
+ok 323 - destroys an extracted SessionRuntime through the registry contract
+  ---
+  duration_ms: 1.771004
+  type: 'test'
+  ...
+# Subtest: shares one startup promise and tracks only running runtimes
+ok 324 - shares one startup promise and tracks only running runtimes
+  ---
+  duration_ms: 1.145385
+  type: 'test'
+  ...
+# Subtest: lists an accepted new prompt before its session file exists
+ok 325 - lists an accepted new prompt before its session file exists
+  ---
+  duration_ms: 1.974834
+  type: 'test'
+  ...
+# Subtest: keeps an idle runtime visible once its JSONL file exists
+ok 326 - keeps an idle runtime visible once its JSONL file exists
+  ---
+  duration_ms: 1.415545
+  type: 'test'
+  ...
+# Subtest: shares one active operation and replays its settled result
+ok 327 - shares one active operation and replays its settled result
+  ---
+  duration_ms: 2.208167
+  type: 'test'
+  ...
+# Subtest: rejects reuse of an id with a different fingerprint
+ok 328 - rejects reuse of an id with a different fingerprint
+  ---
+  duration_ms: 1.097934
+  type: 'test'
+  ...
+# Subtest: replays failures consistently
+ok 329 - replays failures consistently
+  ---
+  duration_ms: 0.89593
+  type: 'test'
+  ...
+# Subtest: expires settled entries
+ok 330 - expires settled entries
+  ---
+  duration_ms: 1.924215
+  type: 'test'
+  ...
+# Subtest: never evicts active entries and bounds settled entries
+ok 331 - never evicts active entries and bounds settled entries
+  ---
+  duration_ms: 0.671506
+  type: 'test'
+  ...
+# Subtest: Agent owns tool and subagent settings persistence
+ok 332 - Agent owns tool and subagent settings persistence
+  ---
+  duration_ms: 92.81061
+  type: 'test'
+  ...
+# Subtest: Agent lists skills and surgically updates only authorized skill files
+ok 333 - Agent lists skills and surgically updates only authorized skill files
+  ---
+  duration_ms: 52.406932
+  type: 'test'
+  ...
+# Subtest: Agent profile routes persist valid files and reject project symlink escapes
+ok 334 - Agent profile routes persist valid files and reject project symlink escapes
+  ---
+  duration_ms: 112.722057
+  type: 'test'
+  ...
+# Subtest: Agent plugin management preserves project scope and trust without registry access
+ok 335 - Agent plugin management preserves project scope and trust without registry access
+  ---
+  duration_ms: 86.046786
+  type: 'test'
+  ...
+# Subtest: Agent serializes plugin package operations around the full read-modify-write
+ok 336 - Agent serializes plugin package operations around the full read-modify-write
+  ---
+  duration_ms: 38.926207
+  type: 'test'
+  ...
+# Subtest: Agent redacts private paths from plugin operation failures
+ok 337 - Agent redacts private paths from plugin operation failures
+  ---
+  duration_ms: 8.291728
+  type: 'test'
+  ...
+# Subtest: Pi settings preserve concurrent local plugin mutations
+ok 338 - Pi settings preserve concurrent local plugin mutations
+  ---
+  duration_ms: 35.81261
+  type: 'test'
+  ...
+# Subtest: Agent serializes skill installs and searches through controlled providers
+ok 339 - Agent serializes skill installs and searches through controlled providers
+  ---
+  duration_ms: 187.66629
+  type: 'test'
+  ...
+# Subtest: resource mutation routes preserve validation status codes before external work
+ok 340 - resource mutation routes preserve validation status codes before external work
+  ---
+  duration_ms: 34.843396
+  type: 'test'
+  ...
+# Subtest: Agent skill checks use only Agent-owned GitHub credentials
+ok 341 - Agent skill checks use only Agent-owned GitHub credentials
+  ---
+  duration_ms: 15.466779
+  type: 'test'
+  ...
+# Subtest: Agent checks and updates lockfile-backed skills through controlled providers
+ok 342 - Agent checks and updates lockfile-backed skills through controlled providers
+  ---
+  duration_ms: 51.503599
+  type: 'test'
+  ...
+# Subtest: resource routes preserve legacy malformed JSON and non-object validation responses
+ok 343 - resource routes preserve legacy malformed JSON and non-object validation responses
+  ---
+  duration_ms: 10.031684
+  type: 'test'
+  ...
+# Subtest: Agent project trust validates allowed roots and persists the decision
+ok 344 - Agent project trust validates allowed roots and persists the decision
+  ---
+  duration_ms: 27.832539
+  type: 'test'
+  ...
+# Subtest: RPC empty fork is persisted, reopenable, and releases only its target
+ok 345 - RPC empty fork is persisted, reopenable, and releases only its target
+  ---
+  duration_ms: 73.697846
+  type: 'test'
+  ...
+# Subtest: real CLI ownership produces HTTP 409; RPC owns the same file after CLI exit and releases on shutdown
+ok 346 - real CLI ownership produces HTTP 409; RPC owns the same file after CLI exit and releases on shutdown
+  ---
+  duration_ms: 3737.832951
+  type: 'test'
+  ...
+# Subtest: shutdown cancels prompts and waits for active commands before releasing its lease
+ok 347 - shutdown cancels prompts and waits for active commands before releasing its lease
+  ---
+  duration_ms: 7.3255
+  type: 'test'
+  ...
+# Subtest: exposes only liveness without authentication
+ok 348 - exposes only liveness without authentication
+  ---
+  duration_ms: 83.015661
+  type: 'test'
+  ...
+# Subtest: returns exact readiness and version for the service token
+ok 349 - returns exact readiness and version for the service token
+  ---
+  duration_ms: 21.919674
+  type: 'test'
+  ...
+# Subtest: returns stable errors for unknown routes and shutdown readiness
+ok 350 - returns stable errors for unknown routes and shutdown readiness
+  ---
+  duration_ms: 12.748216
+  type: 'test'
+  ...
+# (node:928) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fork rejects a locked not-yet-created target before its first write
+ok 351 - fork rejects a locked not-yet-created target before its first write
+  ---
+  duration_ms: 74.510691
+  type: 'test'
+  ...
+# Subtest: fork keeps the source locked until copying finishes and transfers the target lease
+ok 352 - fork keeps the source locked until copying finishes and transfers the target lease
+  ---
+  duration_ms: 9.713926
+  type: 'test'
+  ...
+# Subtest: failed fork restores fs exports and releases temporary leases without deleting existing target
+ok 353 - failed fork restores fs exports and releases temporary leases without deleting existing target
+  ---
+  duration_ms: 5.405255
+  type: 'test'
+  ...
+# Subtest: a user-only branch persists its first user message and holds its new path
+ok 354 - a user-only branch persists its first user message and holds its new path
+  ---
+  duration_ms: 7.860937
+  type: 'test'
+  ...
+# Subtest: branch write failure restores source state and releases the failed target lease
+ok 355 - branch write failure restores source state and releases the failed target lease
+  ---
+  duration_ms: 8.574638
+  type: 'test'
+  ...
+# Subtest: fork rejects a source held by a separate lease before creating a target
+ok 356 - fork rejects a source held by a separate lease before creating a target
+  ---
+  duration_ms: 1.973278
+  type: 'test'
+  ...
+# Subtest: import refuses a locked target before copy or runtime teardown
+ok 357 - import refuses a locked target before copy or runtime teardown
+  ---
+  duration_ms: 59.955328
+  type: 'test'
+  ...
+# Subtest: cancelled import releases its temporary target lease without copying
+ok 358 - cancelled import releases its temporary target lease without copying
+  ---
+  duration_ms: 4.528678
+  type: 'test'
+  ...
+# Subtest: successful import transfers temporary ownership to its new manager
+ok 359 - successful import transfers temporary ownership to its new manager
+  ---
+  duration_ms: 6.404542
+  type: 'test'
+  ...
+# Subtest: an import holds the target across async hooks and rejects a concurrent import
+ok 360 - an import holds the target across async hooks and rejects a concurrent import
+  ---
+  duration_ms: 3.397023
+  type: 'test'
+  ...
+# Subtest: missing source releases its temporary lease
+ok 361 - missing source releases its temporary lease
+  ---
+  duration_ms: 2.788619
+  type: 'test'
+  ...
+# Subtest: rpc kernel lease rejects another process, preserves reads, and releases on SIGKILL
+ok 362 - rpc kernel lease rejects another process, preserves reads, and releases on SIGKILL
+  ---
+  duration_ms: 124.907503
+  type: 'test'
+  ...
+# Subtest: cli kernel lease rejects another process, preserves reads, and releases on SIGKILL
+ok 363 - cli kernel lease rejects another process, preserves reads, and releases on SIGKILL
+  ---
+  duration_ms: 73.151769
+  type: 'test'
+  ...
+# Subtest: a shell flock owner blocks the Node adapter on the same inode
+ok 364 - a shell flock owner blocks the Node adapter on the same inode
+  ---
+  duration_ms: 7.13353
+  type: 'test'
+  ...
+# Subtest: canonical symlinks share a lock before the session file exists; normal exit releases it
+ok 365 - canonical symlinks share a lock before the session file exists; normal exit releases it
+  ---
+  duration_ms: 76.195643
+  type: 'test'
+  ...
+# (node:996) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: guarded SDK open rejects before empty-file initialization and keeps original bytes
+ok 366 - guarded SDK open rejects before empty-file initialization and keeps original bytes
+  ---
+  duration_ms: 8671.71677
+  type: 'test'
+  ...
+# Subtest: new, continue and setSessionFile share kernel ownership until each manager is released
+ok 367 - new, continue and setSessionFile share kernel ownership until each manager is released
+  ---
+  duration_ms: 11.209105
+  type: 'test'
+  ...
+# Subtest: released manager cannot write while a competing owner holds its file
+ok 368 - released manager cannot write while a competing owner holds its file
+  ---
+  duration_ms: 4.244444
+  type: 'test'
+  ...
+# Subtest: unsupported SDK versions fail before installing hooks
+ok 369 - unsupported SDK versions fail before installing hooks
+  ---
+  duration_ms: 0.381171
+  type: 'test'
+  ...
+# Subtest: a malformed target rolls back manager state and releases only the target lease
+ok 370 - a malformed target rolls back manager state and releases only the target lease
+  ---
+  duration_ms: 3.900712
+  type: 'test'
+  ...
+# Subtest: newSession lock conflict restores the previous in-memory branch
+ok 371 - newSession lock conflict restores the previous in-memory branch
+  ---
+  duration_ms: 3.615565
+  type: 'test'
+  ...
+# Subtest: a supplied version cannot authorize a foreign manager class
+ok 372 - a supplied version cannot authorize a foreign manager class
+  ---
+  duration_ms: 0.373517
+  type: 'test'
+  ...
+# Subtest: a failed switch retains the old manager and its lease
+ok 373 - a failed switch retains the old manager and its lease
+  ---
+  duration_ms: 3.217667
+  type: 'test'
+  ...
+# Subtest: successful switch holds locks through shutdown, releases old manager, and dispose releases new
+ok 374 - successful switch holds locks through shutdown, releases old manager, and dispose releases new
+  ---
+  duration_ms: 66.822653
+  type: 'test'
+  ...
+# Subtest: post-switch callback failure keeps the successfully adopted target locked
+ok 375 - post-switch callback failure keeps the successfully adopted target locked
+  ---
+  duration_ms: 7.775052
+  type: 'test'
+  ...
+# Subtest: shutdown failure retains the source while cleaning up an unadopted target
+ok 376 - shutdown failure retains the source while cleaning up an unadopted target
+  ---
+  duration_ms: 6.292226
+  type: 'test'
+  ...
+# Subtest: dispose failure does not release the current manager
+ok 377 - dispose failure does not release the current manager
+  ---
+  duration_ms: 6.82029
+  type: 'test'
+  ...
+# Subtest: factory failure releases the unadopted target and already disposed source
+ok 378 - factory failure releases the unadopted target and already disposed source
+  ---
+  duration_ms: 5.830223
+  type: 'test'
+  ...
+# Subtest: import factory failure releases target after the temporary import lease ends
+ok 379 - import factory failure releases target after the temporary import lease ends
+  ---
+  duration_ms: 92.758454
+  type: 'test'
+  ...
+# Subtest: new-session failure cleans its allocation without releasing a concurrent runtime manager
+ok 380 - new-session failure cleans its allocation without releasing a concurrent runtime manager
+  ---
+  duration_ms: 6.555937
+  type: 'test'
+  ...
+# Subtest: failed target validation releases target while keeping the untouched source locked
+ok 381 - failed target validation releases target while keeping the untouched source locked
+  ---
+  duration_ms: 6.933616
+  type: 'test'
+  ...
+# Subtest: Runtime ownership snapshot includes idle alive Sessions
+ok 382 - Runtime ownership snapshot includes idle alive Sessions
+  ---
+  duration_ms: 2.743484
+  type: 'test'
+  ...
+# Subtest: keeps array widgets compatible while maintaining the state snapshot
+ok 383 - keeps array widgets compatible while maintaining the state snapshot
+  ---
+  duration_ms: 5.98218
+  type: 'test'
+  ...
+# Subtest: renders a factory widget immediately with the fixed headless facade
+ok 384 - renders a factory widget immediately with the fixed headless facade
+  ---
+  duration_ms: 3.469408
+  type: 'test'
+  ...
+# Subtest: requestRender replaces the browser event and server snapshot
+ok 385 - requestRender replaces the browser event and server snapshot
+  ---
+  duration_ms: 0.559282
+  type: 'test'
+  ...
+# Subtest: clearing and replacing widgets disposes components and invalidates old callbacks
+ok 386 - clearing and replacing widgets disposes components and invalidates old callbacks
+  ---
+  duration_ms: 0.941632
+  type: 'test'
+  ...
+# Subtest: isolates factory and render failures with a clear and extension_error
+ok 387 - isolates factory and render failures with a clear and extension_error
+  ---
+  duration_ms: 1.983592
+  type: 'test'
+  ...
+# Subtest: reload and destroy dispose factory components and invalidate callbacks
+ok 388 - reload and destroy dispose factory components and invalidate callbacks
+  ---
+  duration_ms: 1.792939
+  type: 'test'
+  ...
+# Subtest: command-context reload also clears factory widgets
+ok 389 - command-context reload also clears factory widgets
+  ---
+  duration_ms: 0.93292
+  type: 'test'
+  ...
+# Subtest: dispose-time reentrant updates remain authoritative
+ok 390 - dispose-time reentrant updates remain authoritative
+  ---
+  duration_ms: 0.476483
+  type: 'test'
+  ...
+# Subtest: render failure does not clear a dispose-time recovery widget
+ok 391 - render failure does not clear a dispose-time recovery widget
+  ---
+  duration_ms: 0.946655
+  type: 'test'
+  ...
+# Subtest: ignores factory registrations after the wrapper is destroyed
+ok 392 - ignores factory registrations after the wrapper is destroyed
+  ---
+  duration_ms: 0.702037
+  type: 'test'
+  ...
+# Subtest: reload ignores widget registrations triggered by component disposal
+ok 393 - reload ignores widget registrations triggered by component disposal
+  ---
+  duration_ms: 0.698311
+  type: 'test'
+  ...
+# [pi-web] session_start dispatched to extensions for session session-1
+# Subtest: get_state waits for extension resources before returning the system prompt
+ok 394 - get_state waits for extension resources before returning the system prompt
+  ---
+  duration_ms: 9.902193
+  type: 'test'
+  ...
+# Subtest: prompt commands wait for SDK preflight acceptance before acknowledging
+ok 395 - prompt commands wait for SDK preflight acceptance before acknowledging
+  ---
+  duration_ms: 2.517167
+  type: 'test'
+  ...
+# Subtest: completion notification waits for an accepted agent run to become idle
+ok 396 - completion notification waits for an accepted agent run to become idle
+  ---
+  duration_ms: 3.931394
+  type: 'test'
+  ...
+# Subtest: completion notification covers extension-injected runs without an SSE client
+ok 397 - completion notification covers extension-injected runs without an SSE client
+  ---
+  duration_ms: 1.143621
+  type: 'test'
+  ...
+# Subtest: suppressed sessions do not emit completion notifications
+ok 398 - suppressed sessions do not emit completion notifications
+  ---
+  duration_ms: 1.58123
+  type: 'test'
+  ...
+# Subtest: prompt commands reject when SDK preflight fails
+ok 399 - prompt commands reject when SDK preflight fails
+  ---
+  duration_ms: 1.681696
+  type: 'test'
+  ...
+# Subtest: accepted prompt failures still finish through the event stream
+ok 400 - accepted prompt failures still finish through the event stream
+  ---
+  duration_ms: 3.010793
+  type: 'test'
+  ...
+# Subtest: queued prompt commands forward their streaming behavior and acknowledge acceptance
+ok 401 - queued prompt commands forward their streaming behavior and acknowledge acceptance
+  ---
+  duration_ms: 1.313154
+  type: 'test'
+  ...
+# Subtest: an exact system prompt is reapplied after SDK preflight resets it
+ok 402 - an exact system prompt is reapplied after SDK preflight resets it
+  ---
+  duration_ms: 3.13791
+  type: 'test'
+  ...
+# Subtest: prompt admission waits for the preceding preflight and keeps overlapping runs counted
+ok 403 - prompt admission waits for the preceding preflight and keeps overlapping runs counted
+  ---
+  duration_ms: 2.427898
+  type: 'test'
+  ...
+# Subtest: prompt admission continues after the preceding preflight rejects
+ok 404 - prompt admission continues after the preceding preflight rejects
+  ---
+  duration_ms: 1.354332
+  type: 'test'
+  ...
+# Subtest: a failing event listener cannot reject prompt completion
+ok 405 - a failing event listener cannot reject prompt completion
+  ---
+  duration_ms: 1.251667
+  type: 'test'
+  ...
+# Subtest: session shutdown notifies extensions before disposing the SDK session
+ok 406 - session shutdown notifies extensions before disposing the SDK session
+  ---
+  duration_ms: 0.659725
+  type: 'test'
+  ...
+# Subtest: session shutdown still disposes the SDK session when an extension fails
+ok 407 - session shutdown still disposes the SDK session when an extension fails
+  ---
+  duration_ms: 0.303247
+  type: 'test'
+  ...
+# Subtest: direct destruction disposes the SDK session before unregistering the wrapper
+ok 408 - direct destruction disposes the SDK session before unregistering the wrapper
+  ---
+  duration_ms: 0.160626
+  type: 'test'
+  ...
+# Subtest: direct destruction emits session_shutdown before dispose when extensions are present
+ok 409 - direct destruction emits session_shutdown before dispose when extensions are present
+  ---
+  duration_ms: 4.5165
+  type: 'test'
+  ...
+# (node:1036) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: direct destruction still disposes when session_shutdown throws synchronously
+ok 410 - direct destruction still disposes when session_shutdown throws synchronously
+  ---
+  duration_ms: 2.522396
+  type: 'test'
+  ...
+# Subtest: idle shutdown retains ownership until a stuck Stop settles
+ok 411 - idle shutdown retains ownership until a stuck Stop settles
+  ---
+  duration_ms: 4.342369
+  type: 'test'
+  ...
+# Subtest: direct bash commands use sanitized project operations with current shell settings
+ok 412 - direct bash commands use sanitized project operations with current shell settings
+  ---
+  duration_ms: 1.503883
+  type: 'test'
+  ...
+# Subtest: new storage resolves effective global/project settings relative to each creation cwd
+ok 413 - new storage resolves effective global/project settings relative to each creation cwd
+  ---
+  duration_ms: 505.21981
+  type: 'test'
+  ...
+# Subtest: internal Session reads preserve normalized listing, detail, context and idle state
+ok 414 - internal Session reads preserve normalized listing, detail, context and idle state
+  ---
+  duration_ms: 131.695847
+  type: 'test'
+  ...
+# Subtest: internal Session rename honors the shared writer lock
+ok 415 - internal Session rename honors the shared writer lock
+  ---
+  duration_ms: 46.794397
+  type: 'test'
+  ...
+# [pi-web] session_start dispatched to extensions for session 01a1726b-66c9-733d-b475-63a6572727d3
+# Subtest: internal Session auto-name enters Runtime startup and honors its writer lock
+ok 416 - internal Session auto-name enters Runtime startup and honors its writer lock
+  ---
+  duration_ms: 222.33381
+  type: 'test'
+  ...
+# Subtest: internal Session entry routes return exact deferred thinking and bounded image bytes
+ok 417 - internal Session entry routes return exact deferred thinking and bounded image bytes
+  ---
+  duration_ms: 13.886245
+  type: 'test'
+  ...
+# Subtest: internal Session export preserves HTML and inline disposition
+ok 418 - internal Session export preserves HTML and inline disposition
+  ---
+  duration_ms: 1372.593428
+  type: 'test'
+  ...
+# Subtest: internal Session delete reparents a direct child
+ok 419 - internal Session delete reparents a direct child
+  ---
+  duration_ms: 22.210981
+  type: 'test'
+  ...
+# Subtest: internal Session reads reject missing and invalid IDs without creating a runtime
+ok 420 - internal Session reads reject missing and invalid IDs without creating a runtime
+  ---
+  duration_ms: 8.77256
+  type: 'test'
+  ...
+# Subtest: saved SSH session without user_bash handler fails closed before local execution
+ok 421 - saved SSH session without user_bash handler fails closed before local execution
+  ---
+  duration_ms: 4.908231
+  type: 'test'
+  ...
+# Subtest: saved SSH session rejects an unrelated or inactive user_bash handler
+ok 422 - saved SSH session rejects an unrelated or inactive user_bash handler
+  ---
+  duration_ms: 1.43568
+  type: 'test'
+  ...
+# Subtest: latest local marker permits local Bash fallback
+ok 423 - latest local marker permits local Bash fallback
+  ---
+  duration_ms: 3.186108
+  type: 'test'
+  ...
+# Subtest: SSH user_bash operations execute without local fallback
+ok 424 - SSH user_bash operations execute without local fallback
+  ---
+  duration_ms: 1.412873
+  type: 'test'
+  ...
+# Subtest: SSH user_bash result is recorded without local execution
+ok 425 - SSH user_bash result is recorded without local execution
+  ---
+  duration_ms: 1.115354
+  type: 'test'
+  ...
+# Subtest: Agent SSH route reads live and idle saved environments without leaking state
+ok 426 - Agent SSH route reads live and idle saved environments without leaking state
+  ---
+  duration_ms: 99.034464
+  type: 'test'
+  ...
+# Subtest: Agent remote Explorer executes only fixed remote tools with contained paths
+ok 427 - Agent remote Explorer executes only fixed remote tools with contained paths
+  ---
+  duration_ms: 38.034777
+  type: 'test'
+  ...
+# Subtest: Agent remote Explorer fails closed when session, SSH state, or tool is unavailable
+ok 428 - Agent remote Explorer fails closed when session, SSH state, or tool is unavailable
+  ---
+  duration_ms: 22.386124
+  type: 'test'
+  ...
+# Subtest: Agent remote Explorer aborts its fixed tool when the client disconnects
+ok 429 - Agent remote Explorer aborts its fixed tool when the client disconnects
+  ---
+  duration_ms: 4015.252861
+  type: 'test'
+  ...
+# Subtest: Agent Session listing exposes a distinct saved SSH workspace identity
+ok 430 - Agent Session listing exposes a distinct saved SSH workspace identity
+  ---
+  duration_ms: 75.224006
+  type: 'test'
+  ...
+# Subtest: subagent model validation failure releases the lease acquired before initialization
+ok 431 - subagent model validation failure releases the lease acquired before initialization
+  ---
+  duration_ms: 197.412332
+  type: 'test'
+  ...
+# Subtest: subagent controller is owned by Agent runtime rather than dependency closure
+ok 432 - subagent controller is owned by Agent runtime rather than dependency closure
+  ---
+  duration_ms: 1.729053
+  type: 'test'
+  ...
+# Subtest: completion notification reopens an idle parent and uses its current session
+ok 433 - completion notification reopens an idle parent and uses its current session
+  ---
+  duration_ms: 2.635938
+  type: 'test'
+  ...
+# Subtest: disabled built-in subagents reject stale Agent calls before starting
+ok 434 - disabled built-in subagents reject stale Agent calls before starting
+  ---
+  duration_ms: 1.282391
+  type: 'test'
+  ...
+# Subtest: Agent subagent route reads live state and accepts steer and abort
+ok 435 - Agent subagent route reads live state and accepts steer and abort
+  ---
+  duration_ms: 65.274797
+  type: 'test'
+  ...
+# Subtest: Agent subagent route preserves validation, conflict, and missing responses
+ok 436 - Agent subagent route preserves validation, conflict, and missing responses
+  ---
+  duration_ms: 48.571565
+  type: 'test'
+  ...
+1..436
+# tests 449
+# suites 3
+# pass 448
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 45211.83605

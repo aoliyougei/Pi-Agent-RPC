@@ -81,22 +81,80 @@ export class AgentEventChannels {
 }
 
 function writer(response: ServerResponse): Writer {
+  const maxPendingBytes = 8 * 1024 * 1024;
+  const drainTimeoutMs = 30_000;
   let closed = false;
+  let blocked = false;
+  let pending: string[] = [];
+  let pendingBytes = 0;
+  let deadline: ReturnType<typeof setTimeout> | undefined;
+
+  const clearDeadline = () => {
+    if (deadline) clearTimeout(deadline);
+    deadline = undefined;
+  };
+  const dispose = () => {
+    closed = true;
+    pending = [];
+    pendingBytes = 0;
+    clearDeadline();
+    response.off("drain", drain);
+    response.off("error", fail);
+    response.off("close", dispose);
+  };
+  const fail = () => {
+    if (closed) return;
+    dispose();
+    response.destroy();
+  };
   const write = (text: string) => {
     if (closed || response.destroyed || response.writableEnded) return;
-    if (!response.write(text)) {
-      closed = true;
-      response.destroy();
+    if (blocked) {
+      const bytes = Buffer.byteLength(text);
+      if (pendingBytes + bytes > maxPendingBytes) {
+        fail();
+        return;
+      }
+      pending.push(text);
+      pendingBytes += bytes;
+      return;
+    }
+    try {
+      // false means this frame was accepted; only subsequent frames must wait.
+      if (!response.write(text)) {
+        blocked = true;
+        response.once("drain", drain);
+        deadline = setTimeout(fail, drainTimeoutMs);
+        deadline.unref();
+      }
+    } catch {
+      fail();
     }
   };
+  function drain() {
+    clearDeadline();
+    blocked = false;
+    let consumed = 0;
+    while (!closed && !blocked && consumed < pending.length) {
+      const text = pending[consumed];
+      pending[consumed++] = "";
+      pendingBytes -= Buffer.byteLength(text);
+      write(text);
+    }
+    pending = pending.slice(consumed);
+  }
+  response.once("close", dispose);
+  response.once("error", fail);
   return {
     send: (event) => write(`id: ${event.id}\ndata: ${event.data}\n\n`),
     data: (payload) => write(`data: ${JSON.stringify(payload)}\n\n`),
-    heartbeat: () => write(":\n\n"),
+    heartbeat: () => { if (!blocked) write(":\n\n"); },
     close() {
       if (closed) return;
-      closed = true;
-      if (!response.writableEnded) response.end();
+      const incomplete = blocked;
+      dispose();
+      if (incomplete) response.destroy();
+      else if (!response.destroyed && !response.writableEnded) response.end();
     },
   };
 }

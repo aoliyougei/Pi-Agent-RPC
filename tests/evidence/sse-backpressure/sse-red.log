@@ -1,0 +1,179 @@
+TAP version 13
+# (node:21) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: waits for drain, preserves replay/live order and never repeats the accepted frame
+not ok 1 - waits for drain, preserves replay/live order and never repeats the accepted frame
+  ---
+  duration_ms: 5.797498
+  type: 'test'
+  location: '/work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:41:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: repeated backpressure waits again without duplicating queued events
+not ok 2 - repeated backpressure waits again without duplicating queued events
+  ---
+  duration_ms: 0.903563
+  type: 'test'
+  location: '/work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:56:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: bounds pending frames by UTF-8 bytes and disconnects only on overflow
+not ok 3 - bounds pending frames by UTF-8 bytes and disconnects only on overflow
+  ---
+  duration_ms: 22.834167
+  type: 'test'
+  location: '/work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:67:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: disconnects after 30 seconds without drain and skips blocked heartbeats
+not ok 4 - disconnects after 30 seconds without drain and skips blocked heartbeats
+  ---
+  duration_ms: 1.4826
+  type: 'test'
+  location: '/work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:81:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: drain cancels its deadline; a later backpressure episode gets a fresh deadline
+not ok 5 - drain cancels its deadline; a later backpressure episode gets a fresh deadline
+  ---
+  duration_ms: 1.120968
+  type: 'test'
+  location: '/work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:95:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: close releases pending frames, listeners and the drain deadline
+ok 6 - close releases pending frames, listeners and the drain deadline
+  ---
+  duration_ms: 0.613037
+  type: 'test'
+  ...
+# Subtest: error releases pending frames, listeners and the drain deadline
+not ok 7 - error releases pending frames, listeners and the drain deadline
+  ---
+  duration_ms: 0.511336
+  type: 'test'
+  location: '/work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:105:3'
+  failureType: 'testCodeFailure'
+  error: 'socket failed'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:109:53)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: shutdown releases pending frames, listeners and the drain deadline
+ok 8 - shutdown releases pending frames, listeners and the drain deadline
+  ---
+  duration_ms: 0.682961
+  type: 'test'
+  ...
+# Subtest: synchronous write failure closes and releases the writer
+not ok 9 - synchronous write failure closes and releases the writer
+  ---
+  duration_ms: 1.727789
+  type: 'test'
+  location: '/work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "write failed"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'write failed'
+  stack: |-
+    response.write (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:124:34)
+    write (file:///work/packages/pi-web-agent-server/dist/routes/events.js:75:23)
+    Object.send (file:///work/packages/pi-web-agent-server/dist/routes/events.js:81:26)
+    file:///work/packages/pi-web-agent-server/dist/routes/events.js:35:24
+    emit (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:33:53)
+    file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:125:29
+    getActual (node:assert:609:5)
+    Function.doesNotThrow (node:assert:777:32)
+    TestContext.<anonymous> (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:125:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///work/packages/pi-web-agent-server/test/events-backpressure.test.mjs:125:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 2
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 144.466329

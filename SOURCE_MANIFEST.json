@@ -1,7 +1,7 @@
 {
   "project": {
     "name": "pi-agent-rpc",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "pi": {
     "repository": "https://github.com/earendil-works/pi",
