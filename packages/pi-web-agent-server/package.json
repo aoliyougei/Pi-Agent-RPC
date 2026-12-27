@@ -1,6 +1,6 @@
 {
   "name": "@aoliyougei/pi-web-agent-server",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "type": "module",
   "bin": {
     "pi-agent-rpc": "dist/main.js"
@@ -19,14 +19,15 @@
     "js-yaml": "^5.2.3",
     "mammoth": "^1.12.0",
     "proper-lockfile": "4.1.2",
+    "typebox": "1.3.27",
     "undici": "8.10.2",
     "web-push": "^3.6.7"
   },
   "peerDependencies": {
-    "@earendil-works/pi-agent-core": "1.4.0",
-    "@earendil-works/pi-ai": "1.4.0",
-    "@earendil-works/pi-coding-agent": "1.4.0",
-    "@earendil-works/pi-tui": "1.4.0"
+    "@earendil-works/pi-agent-core": "1.11.0",
+    "@earendil-works/pi-ai": "1.11.0",
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "@earendil-works/pi-tui": "1.11.0"
   },
   "peerDependenciesMeta": {
     "@earendil-works/pi-agent-core": {

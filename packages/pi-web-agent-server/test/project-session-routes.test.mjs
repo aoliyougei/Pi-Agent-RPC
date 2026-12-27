@@ -112,6 +112,7 @@ test("new sessions use settings; reopening and commands keep the original file a
   const runtime = getRpcSession(id);
   assert.equal(dirname(runtime.sessionFile), join(cwd, ".pi", "sessions"));
   // Force persistence without needing a paid provider.
+  mkdirSync(dirname(runtime.sessionFile), { recursive: true });
   writeFileSync(runtime.sessionFile, [runtime.inner.sessionManager.getHeader()].map(JSON.stringify).join("\n") + "\n");
   const file = runtime.sessionFile;
   await runtime.shutdown();
@@ -135,6 +136,7 @@ test("LIST and commands reject a duplicate even when the original runtime is ali
   const id = created.body.sessionId;
   t.after(() => getRpcSession(id)?.shutdown());
   const original = getRpcSession(id);
+  mkdirSync(dirname(original.sessionFile), { recursive: true });
   writeFileSync(original.sessionFile, JSON.stringify(original.inner.sessionManager.getHeader()) + "\n");
   fixture(cwd, id);
   const listing = await request(`/sessions?${hint(cwd)}&force=1`);
@@ -165,6 +167,7 @@ test("a live project runtime cannot bypass a replaced session file header", asyn
   const created = await request("/agent/new", { cwd, type: "ensure_session", toolNames: [] });
   const id = created.body.sessionId; t.after(() => getRpcSession(id)?.shutdown());
   const runtime = getRpcSession(id);
+  mkdirSync(dirname(runtime.sessionFile), { recursive: true });
   writeFileSync(runtime.sessionFile, JSON.stringify({ ...runtime.inner.sessionManager.getHeader(), id: "replaced-id" }) + "\n");
   const result = await request(`/agent/${id}`, { cwd, type: "set_session_name", name: "must not write" });
   assert.equal(result.status, 409);

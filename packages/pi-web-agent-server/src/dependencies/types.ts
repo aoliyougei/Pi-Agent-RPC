@@ -277,6 +277,7 @@ export interface SessionInfoEntry extends SessionEntryBase {
 }
 
 export type SessionEntry =
+  | (SessionEntryBase & { type: "usage"; usage: AgentUsage })
   | SessionMessageEntry
   | ThinkingLevelChangeEntry
   | ModelChangeEntry

@@ -1,6 +1,6 @@
 /**
  * Multi-line editor component for extensions.
- * Supports Ctrl+G for external editor.
+ * Supports the app.editor.external keybinding for an external editor.
  */
 
 import {
@@ -14,7 +14,7 @@ import {
 	type TUI,
 } from "@earendil-works/pi-tui";
 import type { KeybindingsManager } from "../../../core/keybindings.ts";
-import { editInExternalEditor } from "../external-editor.ts";
+import { editInExternalEditor, stopForExternalEditor } from "../external-editor.ts";
 import { getEditorTheme, theme } from "../theme/theme.ts";
 import { DynamicBorder } from "./dynamic-border.ts";
 import { keyHint } from "./keybinding-hints.ts";
@@ -30,6 +30,8 @@ export class ExtensionEditorComponent extends Container implements Focusable {
 	private tui: TUI;
 	private keybindings: KeybindingsManager;
 	private externalEditorCommand: string;
+	/** Shows external editor failures; renders nothing while empty. */
+	private externalEditorStatus = new Text("", 1, 0);
 
 	private _focused = false;
 	get focused(): boolean {
@@ -85,12 +87,13 @@ export class ExtensionEditorComponent extends Container implements Focusable {
 			this.onSubmitCallback(text);
 		};
 		this.addChild(this.editor);
+		this.addChild(this.externalEditorStatus);
 
 		this.addChild(new Spacer(1));
 
 		// Add hint
 		const hint =
-			keyHint("tui.select.confirm", "submit") +
+			keyHint("tui.input.submit", "submit") +
 			"  " +
 			keyHint("tui.input.newLine", "newline") +
 			"  " +
@@ -124,12 +127,13 @@ export class ExtensionEditorComponent extends Container implements Focusable {
 
 	private async handleOpenExternalEditor(): Promise<void> {
 		const content = this.editor.getText();
-		this.tui.stop();
 		try {
+			stopForExternalEditor(this.tui);
 			const result = await editInExternalEditor({
 				command: this.externalEditorCommand,
 				content,
 			});
+			this.externalEditorStatus.setText(result.status === "failed" ? theme.fg("warning", result.message) : "");
 			if (result.status === "complete") {
 				this.editor.setText(result.content);
 			}

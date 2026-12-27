@@ -1,6 +1,7 @@
 .git
 **/.git
 .pi
+pi-session-*.jsonl
 .worktrees
 .superpowers
 node_modules

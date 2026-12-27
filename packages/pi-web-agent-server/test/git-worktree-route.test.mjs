@@ -149,6 +149,7 @@ test("worktree removal locks project-local CLI sessions not known to the runtime
   git(root, "worktree", "add", "-b", "feature/local-locked", "--", linked);
   const manager = SessionManager.create(linked, join(linked, ".pi", "sessions"));
   const file = manager.getSessionFile();
+  mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(manager.getHeader()) + "\n");
   const lease = acquireSessionLock(file, join(agentDir, "locks", "sessions"), "cli");
   t.after(() => lease.release());

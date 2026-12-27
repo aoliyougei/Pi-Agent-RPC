@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { randomBytes } from "node:crypto";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 const dir = mkdtempSync(join(tmpdir(), "image-lock-"));
 process.env.PI_CODING_AGENT_DIR = join(dir, "agent");
@@ -18,11 +18,12 @@ async function stop(child, signal = "SIGKILL") {
 }
 function session() {
   const manager = SessionManager.create(dir);
+  mkdirSync(dirname(manager.getSessionFile()), { recursive: true });
   writeFileSync(manager.getSessionFile(), JSON.stringify(manager.getHeader()) + "\n");
   return manager;
 }
 try {
-  assert.equal(spawnSync("pi", ["--version"], { encoding: "utf8" }).stdout.trim(), "1.4.0");
+  assert.equal(spawnSync("pi", ["--version"], { encoding: "utf8" }).stdout.trim(), "1.11.0");
   const token = randomBytes(32).toString("hex"), secret = join(dir, "token");
   writeFileSync(secret, token, { mode: 0o400 });
   const server = spawn("pi-agent-rpc", [], { env: { ...process.env, PI_AGENT_RPC_TOKEN_FILE: secret, PI_AGENT_RPC_PORT: "18088", PI_AGENT_RPC_HOST: "127.0.0.1" }, stdio: ["ignore", "pipe", "pipe"] });

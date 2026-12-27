@@ -1,12 +1,19 @@
 {
   "project": {
     "name": "pi-agent-rpc",
-    "version": "0.4.1"
+    "version": "0.5.0"
   },
   "pi": {
     "repository": "https://github.com/earendil-works/pi",
-    "revision": "4a080252f06caf63a525d7873c5d94d3c23887e0",
-    "version": "1.4.0",
-    "path": "source/upstream/pi"
+    "revision": "968e93846beaa5c881d32ed95dd8b7be072e323f",
+    "version": "1.11.0",
+    "path": "source/upstream/pi",
+    "officialTree": "2436071d2746f40b238fc5bf1f9e4294f05dfc92",
+    "adaptedTree": "af948589cfb6fe7a903bf48483636a209cd56c98",
+    "adaptation": "Remove Pi-only Google AI Ultra OAuth client definition and default registration",
+    "modifiedFiles": [
+      "packages/coding-agent/src/core/client-identity.ts",
+      "packages/coding-agent/src/core/model-runtime.ts"
+    ]
   }
 }

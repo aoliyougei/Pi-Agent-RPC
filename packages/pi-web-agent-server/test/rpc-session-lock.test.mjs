@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +34,7 @@ test("real CLI ownership produces HTTP 409; RPC owns the same file after CLI exi
   t.after(async () => { await destroyRpcSessionsForCwd(dir); rmSync(dir, { recursive: true, force: true }); });
   const manager = SessionManager.create(dir);
   const file = manager.getSessionFile(), id = manager.getSessionId();
+  mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(manager.getHeader()) + "\n");
   const child = await startCli(t, file);
   const app = createAgentServer({ token: "test", version: { protocolVersion: 1, serverVersion: "0.1.0", piVersion: "0.84.4", piRevision: "test", capabilities: [] }, agent: createAgentRouteAdapter() });

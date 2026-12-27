@@ -32,8 +32,13 @@ export function readSubagentSettings(
   return { builtInEnabled: stored.builtInEnabled === true };
 }
 
-export function isBuiltInSubagentsEnabled(): boolean {
-  return false;
+export function isBuiltInSubagentsEnabled(settingsPath?: string): boolean {
+  try {
+    return readSubagentSettings(settingsPath).builtInEnabled;
+  } catch {
+    // A damaged or unreadable setting must never grant tool access.
+    return false;
+  }
 }
 
 export function writeBuiltInSubagentsEnabled(

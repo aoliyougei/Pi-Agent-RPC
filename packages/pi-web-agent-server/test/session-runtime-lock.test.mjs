@@ -12,7 +12,7 @@ async function fixture(t, fail = false) {
   const dir = mkdtempSync(join(tmpdir(), "pi-runtime-lock-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const locks = join(dir, "locks");
-  const guard = installSessionManagerLocks(SessionManager, { directory: locks, owner: "cli", piVersion: "1.4.0" });
+  const guard = installSessionManagerLocks(SessionManager, { directory: locks, owner: "cli", piVersion: "1.11.0" });
   t.after(() => guard.uninstall());
   t.after(installSessionRuntimeLocks(guard));
   const manager = SessionManager.create(dir, dir);
@@ -28,9 +28,10 @@ async function fixture(t, fail = false) {
       emit: async () => { assert.throws(() => acquireSessionLock(manager.getSessionFile(), locks, "rpc"), { code: "session_locked" }); },
     },
   });
-  const runtime = new AgentSessionRuntime(session(manager), { cwd: dir, agentDir: dir }, async ({ sessionManager }) => {
+  const services = { cwd: dir, agentDir: dir, modelRuntime: { settleCredentialWrites: async () => {} } };
+  const runtime = new AgentSessionRuntime(session(manager), services, async ({ sessionManager }) => {
     if (fail) throw new Error("factory failed");
-    return { session: session(sessionManager), services: { cwd: dir, agentDir: dir }, diagnostics: [] };
+    return { session: session(sessionManager), services, diagnostics: [] };
   });
   return { dir, locks, guard, manager, target, runtime, shutdown };
 }

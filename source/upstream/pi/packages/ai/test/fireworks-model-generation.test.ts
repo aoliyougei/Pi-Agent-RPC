@@ -1,14 +1,15 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import type { ModelsDevReasoningOption } from "../scripts/models-dev-reasoning-options.ts";
+import type { ModelsDevReasoningOption, ModelsDevV2Model } from "../catalog/sources/models-dev.ts";
 import { streamSimple } from "../src/api/anthropic-messages.ts";
 import { getSupportedThinkingLevels, hasApi } from "../src/models.ts";
 import type { Api, Model } from "../src/types.ts";
 import { normalizeContext } from "../src/utils/transcript.ts";
+import { writeUpstreamMock } from "./catalog-generation-utils.ts";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const temporaryRoots: string[] = [];
@@ -24,38 +25,32 @@ function generateFireworksModels(
 	temporaryRoots.push(root);
 	const preloadPath = join(root, "mock-catalog.mjs");
 	const outputPath = join(root, "catalog");
-	const catalog = {
-		"fireworks-ai": {
-			models: Object.fromEntries(
-				Object.entries(options).map(([id, reasoning_options]) => [
-					`accounts/fireworks/models/${id}`,
-					{ id, tool_call: true, reasoning: true, reasoning_options },
-				]),
-			),
-		},
-	};
-	writeFileSync(
-		preloadPath,
-		`const catalog = ${JSON.stringify(catalog)};\n` +
-			`globalThis.fetch = async (input) => {\n` +
-			`  const url = String(input);\n` +
-			`  if (url === "https://models.dev/api.json") return Response.json(catalog);\n` +
-			`  if (url === "https://models.dev/models.json?type=decision") return Response.json({ "typesafe/jev-latest": { name: "Jev", type: "decision", limit: { context: 64000, output: 0 } } });\n` +
-			`  if (url.startsWith("https://openrouter.ai/api/v1/models") || url === "https://ai-gateway.vercel.sh/v1/models") return Response.json({ data: [] });\n` +
-			`  if (url === "https://radius.pi.dev/v1/config") return Response.json({ baseUrl: "https://radius.pi.dev", models: [{ id: "test", name: "Test", reasoning: false, input: ["text"], cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, contextWindow: 4096, maxTokens: 4096 }] });\n` +
-			`  throw new Error(\`Unexpected fetch: \${url}\`);\n` +
-			`};\n`,
-	);
+	const models = Object.entries(options).map(([id, reasoningOptions]): ModelsDevV2Model => {
+		const effort = reasoningOptions?.find((option) => option.type === "effort");
+		const budget = reasoningOptions?.find((option) => option.type === "budget_tokens");
+		return {
+			id: `accounts/fireworks/models/${id}`,
+			type: "chat",
+			name: id,
+			modalities: { input: ["text"], output: ["text"] },
+			capabilities: {
+				tools: { supported: true },
+				reasoning: {
+					supported: true,
+					...(reasoningOptions?.some((option) => option.type === "toggle") ? { toggle: true } : {}),
+					...(effort ? { effort: effort.values } : {}),
+					...(budget ? { budget: { min: budget.min, max: budget.max } } : {}),
+				},
+			},
+			api: {},
+		};
+	});
+	writeUpstreamMock(preloadPath, {
+		"fireworks-ai": { models: Object.fromEntries(models.map((model) => [model.id, model])) },
+	});
 	const result = spawnSync(
 		process.execPath,
-		[
-			"--import",
-			pathToFileURL(preloadPath).href,
-			"scripts/generate-models.ts",
-			"--json-only",
-			"--json-output",
-			outputPath,
-		],
+		["--import", pathToFileURL(preloadPath).href, "catalog/generate.ts", "--json-only", "--json-output", outputPath],
 		{ cwd: packageRoot, encoding: "utf8", timeout: 10_000 },
 	);
 	expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
@@ -69,12 +64,11 @@ describe("Fireworks model generation", () => {
 		const models = generateFireworksModels({
 			"deepseek-v4-flash-0731": [{ type: "toggle" }, { type: "effort", values: ["low", "high", "max"] }],
 			"deepseek-v4-flash-vision-exp": [{ type: "toggle" }, { type: "effort", values: ["low", "high", "max"] }],
-			"deepseek-v4-pro-0813": [{ type: "toggle" }, { type: "effort", values: ["high", "max"] }],
 			"qwen3p8-max": [{ type: "toggle" }],
 			"qwen3p8-2p4t-a95b": [{ type: "effort", values: ["low", "medium", "xhigh"] }],
 			"kimi-k2p6": [{ type: "toggle" }],
 		});
-		for (const id of ["deepseek-v4-flash-0731", "deepseek-v4-flash-vision-exp", "deepseek-v4-pro-0813"]) {
+		for (const id of ["deepseek-v4-flash-0731", "deepseek-v4-flash-vision-exp"]) {
 			expect(models[`accounts/fireworks/models/${id}`].thinkingLevelMap).toEqual({
 				off: "none",
 				minimal: null,

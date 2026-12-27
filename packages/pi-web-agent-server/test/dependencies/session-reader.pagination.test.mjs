@@ -176,5 +176,6 @@ test("session stats cover the full file independently of the displayed tail", ()
     totalMessages: 100,
     tokens: { input: 11, output: 22, cacheRead: 33, cacheWrite: 44, total: 110 },
     cost: 2,
+    costSource: "estimated",
   });
 });

@@ -36,6 +36,7 @@ export function normalizeModelsConfigCosts(
     if (!isRecord(provider) || !Array.isArray(provider.models)) continue;
     for (const model of provider.models) {
       if (!isRecord(model) || !("cost" in model)) continue;
+      if (model.type === "image" || model.type === "classifier") continue;
       const cost = normalizeModelCost(model.cost);
       if (cost) model.cost = cost;
       else delete model.cost;

@@ -27,6 +27,68 @@ function makePromptInner(prompt) {
   };
 }
 
+test("manual compaction uses only its own manual aborted event, not exception text", async () => {
+  const inner = makePromptInner(async () => {});
+  const listeners = new Set();
+  inner.subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
+  const wrapper = new SessionRuntime(inner);
+  const emit = event => listeners.forEach(fn => fn(event));
+  const compact = () => wrapper.send({ type: "compact", customInstructions: "short" });
+  inner.compact = async instructions => {
+    assert.equal(instructions, "short");
+    emit({ type: "compaction_end", reason: "manual", aborted: true });
+    throw new Error("provider stopped");
+  };
+  assert.deepEqual(await compact(), { cancelled: true });
+  inner.compact = async () => {
+    emit({ type: "compaction_end", reason: "threshold", aborted: true });
+    emit({ type: "compaction_end", reason: "manual", aborted: false });
+    throw new Error("Compaction cancelled");
+  };
+  await assert.rejects(compact(), /Compaction cancelled/);
+  const gate = Promise.withResolvers();
+  inner.compact = () => gate.promise;
+  const first = compact();
+  await assert.rejects(compact(), /compaction.*progress/i);
+  gate.resolve({ summary: "done" });
+  assert.deepEqual(await first, { summary: "done" });
+  assert.equal(listeners.size, 0);
+  wrapper.destroy();
+});
+
+test("graceful shutdown waits for credential writes without disposing the shared model runtime", async () => {
+  const inner = makePromptInner(async () => {});
+  const pending = Promise.withResolvers();
+  const calls = [];
+  inner.modelRuntime = {
+    settleCredentialWrites() { calls.push("settle"); return pending.promise; },
+    dispose() { calls.push("shared disposal"); },
+  };
+  const wrapper = new SessionRuntime(inner);
+  const shutdown = wrapper.shutdown().then(() => calls.push("closed"));
+  await nextTurn();
+  pending.resolve();
+  assert.deepEqual(calls, ["settle"]);
+  await shutdown;
+  assert.deepEqual(calls, ["settle", "closed"]);
+});
+
+test("get_session_stats reports the same mixed costs as file stats including standalone usage", async t => {
+  const inner = makePromptInner(async () => {});
+  inner.sessionManager.getSessionName = () => "stats";
+  inner.sessionManager.getEntries = () => [
+    { type: "usage", usage: { cost: { total: 0, totalFromProvider: true } } },
+    { type: "compaction", usage: { cost: { total: 5 } } },
+  ];
+  const wrapper = new SessionRuntime(inner);
+  t.after(() => wrapper.destroy());
+  const stats = await wrapper.send({ type: "get_session_stats" });
+  assert.equal(stats.costSource, "mixed");
+  assert.equal(stats.cost, 5);
+  assert.equal(stats.sessionId, inner.sessionId);
+  assert.equal(stats.sessionName, "stats");
+});
+
 test("get_state waits for extension resources before returning the system prompt", async (t) => {
   let finishBinding;
   const inner = makePromptInner(() => Promise.resolve());

@@ -13,7 +13,7 @@ async function fixture(t) {
   const dir = fs.mkdtempSync(join(tmpdir(), "pi-fork-lock-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const locks = join(dir, "locks");
-  const guard = installSessionManagerLocks(SessionManager, { directory: locks, owner: "cli", piVersion: "1.4.0" });
+  const guard = installSessionManagerLocks(SessionManager, { directory: locks, owner: "cli", piVersion: "1.11.0" });
   t.after(() => guard.uninstall());
   t.after(installSessionForkLocks(guard));
   const source = join(dir, "source.jsonl");
@@ -37,17 +37,20 @@ test("fork rejects a locked not-yet-created target before its first write", asyn
 
 test("fork keeps the source locked until copying finishes and transfers the target lease", async (t) => {
   const { dir, locks, guard, source, target, id } = await fixture(t);
-  const original = fs.writeFileSync;
-  fs.writeFileSync = function (path, ...args) {
-    if (path === target) {
+  let observed = false;
+  const original = fs.openSync;
+  fs.openSync = function (path, flags, ...args) {
+    if (path === target && flags === "wx") {
+      observed = true;
       assert.throws(() => acquireSessionLock(source, locks, "rpc"), { code: "session_locked" });
       assert.throws(() => acquireSessionLock(target, locks, "rpc"), { code: "session_locked" });
     }
-    return original.call(this, path, ...args);
+    return original.call(this, path, flags, ...args);
   };
   syncBuiltinESMExports();
-  t.after(() => { fs.writeFileSync = original; syncBuiltinESMExports(); });
+  t.after(() => { fs.openSync = original; syncBuiltinESMExports(); });
   const fork = SessionManager.forkFrom(source, dir, dir, { id });
+  assert.ok(observed);
   assert.equal(fork.getSessionFile(), target);
   assert.equal(fork.getHeader().parentSession, source);
   acquireSessionLock(source, locks, "rpc").release();
@@ -59,9 +62,9 @@ test("fork keeps the source locked until copying finishes and transfers the targ
 test("failed fork restores fs exports and releases temporary leases without deleting existing target", async (t) => {
   const { dir, locks, source, target, id } = await fixture(t);
   fs.writeFileSync(target, "keep me");
-  const original = fs.writeFileSync;
+  const original = fs.openSync;
   assert.throws(() => SessionManager.forkFrom(source, dir, dir, { id }), { code: "EEXIST" });
-  assert.equal(fs.writeFileSync, original);
+  assert.equal(fs.openSync, original);
   assert.equal(fs.readFileSync(target, "utf8"), "keep me");
   acquireSessionLock(source, locks, "rpc").release();
   acquireSessionLock(target, locks, "rpc").release();

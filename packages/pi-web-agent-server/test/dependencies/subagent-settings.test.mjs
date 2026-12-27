@@ -27,12 +27,13 @@ test("subagent settings persist both states and preserve unrelated fields", asyn
 
   writeBuiltInSubagentsEnabled(true, settingsPath);
   assert.deepEqual(readSubagentSettings(settingsPath), { builtInEnabled: true });
-  assert.equal(isBuiltInSubagentsEnabled(settingsPath), false);
+  assert.equal(isBuiltInSubagentsEnabled(settingsPath), true);
   const first = JSON.parse(await readFile(settingsPath, "utf8"));
   assert.deepEqual(first, { version: 1, builtInEnabled: true });
 
   await writeFile(settingsPath, JSON.stringify({ ...first, futureSetting: 3 }));
   writeBuiltInSubagentsEnabled(false, settingsPath);
+  assert.equal(isBuiltInSubagentsEnabled(settingsPath), false);
   const second = JSON.parse(await readFile(settingsPath, "utf8"));
   assert.deepEqual(second, { version: 1, builtInEnabled: false, futureSetting: 3 });
 });

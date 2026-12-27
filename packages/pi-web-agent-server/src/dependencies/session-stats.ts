@@ -14,6 +14,7 @@ export interface SessionFileStats {
     total: number;
   };
   cost: number;
+  costSource?: "provider" | "estimated" | "mixed";
 }
 
 function emptyStats(): SessionFileStats {
@@ -34,7 +35,11 @@ function addUsage(stats: SessionFileStats, usage?: AgentUsage): void {
   stats.tokens.output += usage.output ?? 0;
   stats.tokens.cacheRead += usage.cacheRead ?? 0;
   stats.tokens.cacheWrite += usage.cacheWrite ?? 0;
-  stats.cost += usage.cost?.total ?? 0;
+  const total = usage.cost?.total;
+  if (typeof total !== "number" || !Number.isFinite(total)) return;
+  stats.cost += total;
+  const source = usage.cost?.totalFromProvider === true ? "provider" : "estimated";
+  stats.costSource = stats.costSource && stats.costSource !== source ? "mixed" : source;
 }
 
 function addMessage(stats: SessionFileStats, message: AgentMessage): void {
@@ -111,7 +116,7 @@ export function computeSessionStats(entries: SessionEntry[]): SessionFileStats {
   const stats = emptyStats();
 
   for (const entry of entries) {
-    if (entry.type === "compaction" || entry.type === "branch_summary") {
+    if (entry.type === "usage" || entry.type === "compaction" || entry.type === "branch_summary") {
       addUsage(stats, entry.usage);
       continue;
     }

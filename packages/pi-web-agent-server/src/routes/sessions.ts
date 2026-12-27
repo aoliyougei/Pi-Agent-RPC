@@ -309,6 +309,7 @@ async function autoName(response: ServerResponse, id: string): Promise<void> {
   if (!file) { send(response, 404, { error: "Session not found" }); return; }
   const runtime = existing?.isAlive() ? existing : (await startRpcSession(id, file, undefined)).session;
   await runtime.waitUntilReady?.();
+  runtime.assertModelAvailable();
   const generated = await generateSessionTitle(runtime.inner);
   if (!runtime.isAlive()) {
     send(response, 409, { error: "The session was closed while its title was being generated. Please try again." });

@@ -10,7 +10,7 @@ let installed = false;
 
 /** Guard upstream's synchronous fork allocation without copying its serialization logic. */
 export function installSessionForkLocks(guard: ReturnType<typeof installSessionManagerLocks>) {
-  if (VERSION !== "1.4.0" || typeof SessionManager.forkFrom !== "function") throw new Error("Unsupported Pi fork boundary");
+  if (VERSION !== "1.11.0" || typeof SessionManager.forkFrom !== "function") throw new Error("Unsupported Pi fork boundary");
   if (installed) throw new Error("Session fork locks are already installed");
   const original = SessionManager.forkFrom;
   SessionManager.forkFrom = function (...args) {
@@ -18,24 +18,21 @@ export function installSessionForkLocks(guard: ReturnType<typeof installSessionM
     const source = input === "~" ? homedir() : input.startsWith("~/") ? join(homedir(), input.slice(2))
       : input.startsWith("file://") ? fileURLToPath(input) : input;
     const releaseSource = guard.reserveFile(source);
-    const write = fs.writeFileSync;
+    const open = fs.openSync;
     let releaseTarget: (() => void) | undefined;
     try {
-      // No await/callback enters user code in Pi 1.4.0 forkFrom. Restore immediately
-      // after the synchronous call; never leave a process-wide fs hook installed.
-      fs.writeFileSync = function (file, ...writeArgs) {
-        // Lease metadata writes use an already-open descriptor, not a Session path.
-        if (typeof file === "number") return write.call(this, file, ...writeArgs);
-        if (!releaseTarget) {
-          if (typeof file !== "string") throw new Error("Unsupported Pi fork target");
+      // Pi 1.11 creates the target synchronously with wx, then writes through its fd.
+      fs.openSync = function (file, flags, ...args) {
+        if (flags === "wx") {
+          if (releaseTarget || typeof file !== "string") throw new Error("Unsupported Pi fork target");
           releaseTarget = guard.reserveFile(file);
         }
-        return write.call(this, file, ...writeArgs);
+        return open.call(this, file, flags, ...args);
       };
       syncBuiltinESMExports();
       return original.apply(this, args);
     } finally {
-      fs.writeFileSync = write;
+      fs.openSync = open;
       syncBuiltinESMExports();
       releaseTarget?.();
       releaseSource();

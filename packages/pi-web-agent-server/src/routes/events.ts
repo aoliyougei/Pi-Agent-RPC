@@ -15,7 +15,7 @@ type EventRuntime = AgentRouteRuntime & {
 
 type Writer = {
   send(event: AgentStreamEvent): void;
-  data(payload: unknown): void;
+  start(frames: (AgentStreamEvent | string)[]): void;
   heartbeat(): void;
   close(): void;
 };
@@ -80,11 +80,17 @@ export class AgentEventChannels {
   }
 }
 
+function eventFrame(event: AgentStreamEvent): string {
+  return `id: ${event.id}\ndata: ${event.data}\n\n`;
+}
+
 function writer(response: ServerResponse): Writer {
   const maxPendingBytes = 8 * 1024 * 1024;
   const drainTimeoutMs = 30_000;
   let closed = false;
   let blocked = false;
+  // Keep references to the retained window, not a second queue of serialized history.
+  let initial: (AgentStreamEvent | string)[] = [];
   let pending: string[] = [];
   let pendingBytes = 0;
   let deadline: ReturnType<typeof setTimeout> | undefined;
@@ -95,6 +101,7 @@ function writer(response: ServerResponse): Writer {
   };
   const dispose = () => {
     closed = true;
+    initial = [];
     pending = [];
     pendingBytes = 0;
     clearDeadline();
@@ -134,6 +141,11 @@ function writer(response: ServerResponse): Writer {
   function drain() {
     clearDeadline();
     blocked = false;
+    while (!closed && !blocked && initial.length) {
+      const frame = initial.pop()!;
+      write(typeof frame === "string" ? frame : eventFrame(frame));
+    }
+    if (blocked || closed) return;
     let consumed = 0;
     while (!closed && !blocked && consumed < pending.length) {
       const text = pending[consumed];
@@ -146,8 +158,11 @@ function writer(response: ServerResponse): Writer {
   response.once("close", dispose);
   response.once("error", fail);
   return {
-    send: (event) => write(`id: ${event.id}\ndata: ${event.data}\n\n`),
-    data: (payload) => write(`data: ${JSON.stringify(payload)}\n\n`),
+    send: (event) => write(eventFrame(event)),
+    start(frames) {
+      initial = frames.reverse();
+      drain();
+    },
     heartbeat: () => { if (!blocked) write(":\n\n"); },
     close() {
       if (closed) return;
@@ -178,19 +193,35 @@ export async function routeAgentEvents(
   }
 
   const runtime = await agent.open(id) as EventRuntime | null;
+  if (response.destroyed || response.closed || response.writableEnded) return true;
   if (!runtime || typeof runtime.onEvent !== "function") {
     response.writeHead(404, { "content-type": "application/json; charset=utf-8" });
     response.end(JSON.stringify(agentError("session_not_found", "Session not found", requestId)));
     return true;
   }
   const channel = channels.get(id, runtime);
-  const replay = channel.buffer.replayAfter(request.headers["last-event-id"]?.toString());
+  const cursor = request.headers["last-event-id"]?.toString();
+  const replay = channel.buffer.replayAfter(cursor);
   if (replay.resyncRequired) {
     response.writeHead(409, { "content-type": "application/json; charset=utf-8" });
     response.end(JSON.stringify(agentError("resync_required", "Event cursor is no longer available", requestId)));
     return true;
   }
 
+  // Capture mutable snapshots at the same boundary as the replay, before any asynchronous drain.
+  const data = (payload: unknown) => `data: ${JSON.stringify(payload)}\n\n`;
+  const initial: (AgentStreamEvent | string)[] = [
+    ":\n\n",
+    data({ type: "connected", sessionId: id, isStreaming: runtime.isStreaming ?? false }),
+    ...replay.events,
+  ];
+  for (const frame of runtime.currentFrames?.() ?? []) {
+    if (cursor === undefined || (frame && typeof frame === "object" && "method" in frame && frame.method === "custom")) {
+      initial.push(data(frame));
+    }
+  }
+  const message = cursor === undefined ? runtime.streamingMessage : undefined;
+  if (message != null) initial.push(data({ type: "message_start", message }));
   response.writeHead(200, {
     "content-type": "text/event-stream; charset=utf-8",
     "cache-control": "no-cache, no-transform",
@@ -207,20 +238,7 @@ export async function routeAgentEvents(
   };
   response.once("close", cleanup);
 
-  streamWriter.heartbeat();
-  streamWriter.data({ type: "connected", sessionId: id, isStreaming: runtime.isStreaming ?? false });
-  if (request.headers["last-event-id"] === undefined) {
-    for (const frame of runtime.currentFrames?.() ?? []) streamWriter.data(frame);
-    if (runtime.streamingMessage !== undefined && runtime.streamingMessage !== null) {
-      streamWriter.data({ type: "message_start", message: runtime.streamingMessage });
-    }
-  }
-  for (const event of replay.events) streamWriter.send(event);
-  if (request.headers["last-event-id"] !== undefined) {
-    for (const frame of runtime.currentFrames?.() ?? []) {
-      if (frame && typeof frame === "object" && "method" in frame && frame.method === "custom") streamWriter.data(frame);
-    }
-  }
+  streamWriter.start(initial);
   if (!response.destroyed) heartbeat = setInterval(() => streamWriter.heartbeat(), HEARTBEAT_MS);
   return true;
 }

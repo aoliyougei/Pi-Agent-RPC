@@ -6,7 +6,7 @@ import { acquireSessionLock } from "./session-lock.js";
 
 /** Caller owns source. Keep the generated destination locked through all synchronous writes. */
 export function copyRpcSession(source: string, leaf: string | undefined, locks: string) {
-  const manager = SessionManager.open(source);
+  const manager = SessionManager.open(source, dirname(source));
   let lease: ReturnType<typeof acquireSessionLock> | undefined;
   const open = fs.openSync;
   try {

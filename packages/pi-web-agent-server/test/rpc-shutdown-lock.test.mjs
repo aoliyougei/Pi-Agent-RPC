@@ -9,6 +9,7 @@ test("shutdown cancels prompts and waits for active commands before releasing it
   const runtime = new SessionRuntime({
     sessionId: "shutdown", sessionManager: { getCwd: () => "/tmp" }, agent: { state: {} },
     isStreaming: true, isBashRunning: false,
+    subscribe: () => () => {},
     abort: async () => { calls.push("abort"); },
     compact: async () => { calls.push("compact"); await pending; },
     extensionRunner: { emit: async () => { calls.push("shutdown"); } },

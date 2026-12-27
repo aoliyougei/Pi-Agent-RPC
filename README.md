@@ -1,19 +1,19 @@
 # Pi Agent RPC
 
-Standalone authenticated HTTP/SSE backend for Pi, built from the official source
+Standalone authenticated HTTP/SSE backend for Pi, built from the [adapted Pi source](UPSTREAM.md)
 in `source/upstream/pi` and the backend packages in `packages/`.
 
 | Component | Version |
 | --- | --- |
-| Project / Agent Server | 0.4.1 |
-| Official Pi | 1.4.0 |
+| Project / Agent Server | 0.5.0 |
+| Official Pi | 1.11.0 |
 | Contract / wire protocol | 0.1.0 / v1 |
 
 ## Build
 
 Use a Docker build environment (linux/amd64). `build-image.sh` is the human-facing
 Docker CLI entrypoint; automated agent work uses the Docker Engine API directly.
-The output tag is `pi-agent-rpc:0.4.1`. See `Dockerfile` and `UPSTREAM.md` for build
+Use a distinct local candidate tag for development builds. See `Dockerfile` and `UPSTREAM.md` for build
 inputs and provenance. Builds require network access; no API keys are needed.
 
 Pi's own lockfile governs its build. The root npm lockfile governs the backend
@@ -38,7 +38,9 @@ release until that final installation is also locked.
 ## Development and acceptance
 
 All dependency installs, builds and tests belong in Docker. Build upstream Pi
-first, then run root `npm run build` and `npm test`. The source test suite covers
+first and retain its workspace dependencies (including `openai` under
+`source/upstream/pi/node_modules`); the server-builder stage alone lacks those
+runtime dependencies. Then run root `npm run build` and `npm test`. The source test suite covers
 the contract and backend; do not use the upstream all-workspace test command as
 a replacement for backend acceptance.
 
@@ -54,7 +56,7 @@ These tests use a deterministic local provider, not a paid external model.
 The historical `verify-artifacts.sh` and bridge lock refer to the old vendor
 release and are not part of the current build.
 
-## Selected-project sessions (candidate)
+## Selected-project sessions
 
 With optional capability `project-session-discovery`, pass a validated absolute
 `cwd` to session listing to include that directory's `.pi/sessions` alongside
@@ -65,6 +67,14 @@ including the shared session-lock requirement for multiple RPC/CLI processes.
 
 ## Upgrade notes
 
+The Pi-only Google AI Ultra OAuth client is not included. Other Google providers
+are independent. Historical sessions whose saved model is unavailable remain
+readable; select an available model explicitly to continue. Credentials are not
+removed by this change.
+
 The Web repository is not changed here. Its Pi-version compatibility gate must
-accept 1.4.0 before the two projects can be deployed together. See
-`docs/releases/0.4.1.md` for verification and remaining limits.
+accept 1.11.0 before the two projects can be deployed together. Deploy compatible Web first. Review saved `builtInEnabled: true` settings
+before upgrading: enabling subagents can incur additional model costs.
+See the [0.5.0 release notes](docs/releases/0.5.0.md). Session detail stats and `get_session_stats`
+include optional `costSource` (`provider`, `estimated`, or `mixed`) based on recorded
+usage, including zero totals. Missing means no classification is available.

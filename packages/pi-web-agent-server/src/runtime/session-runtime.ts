@@ -1,9 +1,12 @@
+import type { Api, Model } from "@earendil-works/pi-ai";
+import type { ModelRuntime } from "@earendil-works/pi-coding-agent";
 import type { ThinkingLevel } from "@earendil-works/pi-agent-core";
 import { createAgentSessionFromServices, createAgentSessionServices, getAgentDir, initTheme, SessionManager, SettingsManager, Theme } from "@earendil-works/pi-coding-agent";
 import { KeybindingsManager as TuiKeybindingsManager, TUI_KEYBINDINGS } from "@earendil-works/pi-tui";
 import { randomUUID } from "crypto";
-import { existsSync, realpathSync, writeFileSync } from "fs";
-import { resolve } from "path";
+import { existsSync, mkdirSync, realpathSync, writeFileSync } from "fs";
+import { computeSessionStats } from "../dependencies/session-stats.js";
+import { dirname, resolve } from "path";
 import { validateAgentImages } from "../dependencies/image-attachments.js";
 import { acquireSessionLock } from "./session-lock.js";
 import { copyRpcSession } from "./session-copy.js";
@@ -116,6 +119,36 @@ type ExtensionCommandContextActionsLike = {
   reload: () => Promise<void>;
 };
 
+// A missing historical selection must never reach the SDK's default-provider fallback.
+const unavailableModels = new WeakSet<object>();
+
+function restoredSelection(branch: ReturnType<SessionManager["getBranch"]>, runtime: ModelRuntime) {
+  let saved: { provider: string; id: string } | undefined;
+  for (let i = branch.length - 1; i >= 0; i--) {
+    const entry = branch[i];
+    if (entry.type === "model_change") {
+      // A virtual selection survives physical responses from its router (Pi getBranchSelection).
+      if (!saved || runtime.getModel(entry.provider, entry.modelId)?.api === "pi-virtual") {
+        saved = { provider: entry.provider, id: entry.modelId };
+      }
+      break;
+    }
+    if (!saved && entry.type === "message" && entry.message.role === "assistant" && entry.message.api !== "pi-virtual") {
+      saved = { provider: entry.message.provider, id: entry.message.model };
+    }
+  }
+  if (!saved) return;
+  const model = runtime.getModel(saved.provider, saved.id);
+  if (model && runtime.hasConfiguredAuth(saved.provider)) return model;
+  // Like Agent's unknown model, this has no transport. setModel replaces it explicitly.
+  const unavailable: Model<Api> = {
+    ...saved, name: saved.id, api: "unknown", baseUrl: "", reasoning: false, input: [],
+    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, contextWindow: 0, maxTokens: 0,
+  };
+  unavailableModels.add(unavailable);
+  return unavailable;
+}
+
 type SessionRuntimeOptions = {
   releaseSessionLease?: () => void;
   exactSystemPrompt?: () => string;
@@ -209,6 +242,7 @@ export class SessionRuntime {
   private extensionWidgetsResetting = false;
   private pendingPromptCount = 0;
   private activeMutatingCommands = 0;
+  private manualCompactionPending = false;
   private sessionReplacement: "fork" | "clone" | null = null;
   private agentRunNeedsCompletion = false;
   private promptAdmissionTail: Promise<void> = Promise.resolve();
@@ -473,6 +507,7 @@ export class SessionRuntime {
     const content = [header, ...manager.getEntries()]
       .map((entry) => JSON.stringify(entry))
       .join("\n") + "\n";
+    mkdirSync(dirname(sessionFile), { recursive: true });
     writeFileSync(sessionFile, content, { encoding: "utf8", flag: "wx" });
 
     // Pi normally delays the first flush until an assistant message exists.
@@ -542,6 +577,13 @@ export class SessionRuntime {
     }
   }
 
+  assertModelAvailable(): void {
+    const model = this.inner.model;
+    if (model && unavailableModels.has(model)) {
+      throw Object.assign(new Error(`Saved model ${model.provider}/${model.id} is unavailable. Select an available model before continuing.`), { status: 400 });
+    }
+  }
+
   async send(command: Record<string, unknown>): Promise<unknown> {
     const type = command.type as string;
     if (!this._alive || this.closing) throw new Error("Session is closing or closed");
@@ -565,6 +607,7 @@ export class SessionRuntime {
         throw new Error("Session is being copied to a new session");
       }
 
+      if (type === "compact" || type === "prompt" || type === "steer" || type === "follow_up") this.assertModelAvailable();
       if (type === "prompt" || type === "steer" || type === "follow_up") {
         const imageError = validateAgentImages(command.images);
         if (imageError) throw new Error(imageError);
@@ -789,11 +832,23 @@ export class SessionRuntime {
       }
 
       case "compact": {
+        if (this.manualCompactionPending || this.inner.isCompacting) throw new Error("Compaction already in progress");
+        // The SDK rethrows provider-specific errors even on cancellation; its end event carries the outcome.
+        let cancelled = false;
+        const unsubscribe = this.inner.subscribe((event) => {
+          if (event.type === "compaction_end" && event.reason === "manual") cancelled = event.aborted;
+        });
+        this.manualCompactionPending = true;
         try {
           return await this.withFinalIdleReset(() =>
             this.inner.compact(command.customInstructions as string | undefined)
           );
+        } catch (error) {
+          if (cancelled) return { cancelled: true };
+          throw error;
         } finally {
+          this.manualCompactionPending = false;
+          unsubscribe();
           invalidateSessionListCache();
         }
       }
@@ -808,7 +863,10 @@ export class SessionRuntime {
 
       case "get_session_stats": {
         return {
-          ...this.inner.getSessionStats(),
+          sessionId: this.inner.sessionId,
+          sessionFile: this.inner.sessionFile,
+          contextUsage: this.inner.getContextUsage(),
+          ...computeSessionStats(this.inner.sessionManager.getEntries() as unknown as SessionEntry[]),
           sessionName: this.inner.sessionManager.getSessionName(),
         };
       }
@@ -1078,6 +1136,8 @@ export class SessionRuntime {
         }
       } finally {
         this.destroy();
+        // Subagents can share this runtime: settle credential writes without retiring it.
+        await this.inner.modelRuntime?.settleCredentialWrites();
       }
     })();
     return this.shutdownPromise;
@@ -1661,7 +1721,10 @@ function getRegistry(): Map<string, SessionRuntime> {
     const destroy = () => globalThis.__piAgentServerSessions?.forEach((session) => session.destroy());
     const shutdown = () => {
       const sessions = Array.from(globalThis.__piAgentServerSessions?.values() ?? []);
-      void Promise.allSettled(sessions.map((session) => session.shutdown()));
+      // Pending promises alone do not keep Node alive after the HTTP listener closes.
+      const keepAlive = setInterval(() => {}, 60_000);
+      void Promise.allSettled(sessions.map((session) => session.shutdown()))
+        .finally(() => clearInterval(keepAlive));
     };
     // Node cannot await work from an exit handler; direct destruction starts
     // extension cleanup synchronously as a final best effort.
@@ -2083,9 +2146,11 @@ export async function startRpcSession(
       : undefined;
     const defaultProvider = services.settingsManager.getDefaultProvider();
     const defaultModelId = services.settingsManager.getDefaultModel();
-    const hasExistingMessages = sessionManager.getBranch().some((entry) => entry.type === "message");
-    const initial = hasExistingMessages
-      ? { scopedModels: [...scope.scopedModels] }
+    const branch = sessionManager.getBranch();
+    const saved = sessionFile ? restoredSelection(branch, services.modelRuntime) : undefined;
+    const hasExistingMessages = branch.some((entry) => entry.type === "message");
+    const initial = saved || hasExistingMessages
+      ? { model: saved, scopedModels: [...scope.scopedModels] }
       : selectInitialModelScope(scope, {
         ...(effectiveInitialModel ? { requestedModel: effectiveInitialModel } : {}),
         ...(defaultProvider && defaultModelId
