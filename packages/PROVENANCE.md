@@ -7,7 +7,7 @@ The originating checkout was not modified. The original MIT license is retained
 as `LICENSE` in this directory. Backend changes now belong in this repository.
 
 The HTTP protocol remains v1 and the contract package remains 0.1.0. The server
-package and this project are 0.5.0, targeting the adapted Pi 1.11.0 SDK.
+package and this project are 0.6.0, targeting the adapted Pi 1.11.0 SDK.
 The official base revision excludes our two-file removal of the Pi-only Google AI Ultra client; see [source provenance](../UPSTREAM.md) and `SOURCE_MANIFEST.json` for both Git trees.
 
 The repository root npm workspace links these packages to the local Pi packages.

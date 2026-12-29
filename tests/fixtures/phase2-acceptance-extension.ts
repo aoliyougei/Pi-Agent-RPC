@@ -32,12 +32,16 @@ export default function (pi: any) {
   pi.registerCommand("phase2-dialogs", {
     description: "Phase 2 dialog transport acceptance",
     handler: async (_args: string, ctx: any) => {
+      pi.appendUsage({ kind: "cache_warm", provider: "fixture", model: "fixture", usage: {
+        input: 1, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 1,
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+      } });
       ctx.ui.setStatus("phase2", "running");
       ctx.ui.setWidget("phase2", ["widget"]);
       ctx.ui.setTitle("Phase 2");
       ctx.ui.setEditorText("seed");
       const selected = await ctx.ui.select("select", ["a", "b"]);
-      const confirmed = await ctx.ui.confirm("confirm", "continue?");
+      const confirmed = await ctx.ui.confirm("confirm", "continue?", { blockedKind: "permission" });
       const input = await ctx.ui.input("input", "value");
       const edited = await ctx.ui.editor("editor", "text");
       ctx.ui.notify(`${selected}:${confirmed}:${input}:${edited}`, "info");

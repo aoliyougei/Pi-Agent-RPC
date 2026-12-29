@@ -11,7 +11,7 @@ import { validateAgentImages } from "../dependencies/image-attachments.js";
 import { acquireSessionLock } from "./session-lock.js";
 import { copyRpcSession } from "./session-copy.js";
 import { join as joinPath } from "node:path";
-import { isExtensionUiResponseFor, pendingOrdinaryExtensionUi } from "../ui/extension-ui.js";
+import { isExtensionUiResponseFor, pendingOrdinaryExtensionUi, UI_REQUEST_ID } from "../ui/extension-ui.js";
 import { validCustomFrame, validCustomInput } from "../ui/custom-terminal.js";
 import { invalidateModelsCache } from "../dependencies/models-cache.js";
 import { resolveVisibleModels, selectInitialModelScope } from "../dependencies/model-scope.js";
@@ -121,6 +121,10 @@ type ExtensionCommandContextActionsLike = {
 
 // A missing historical selection must never reach the SDK's default-provider fallback.
 const unavailableModels = new WeakSet<object>();
+
+function blockedKindOption(kind: unknown) {
+  return kind === "permission" || kind === "question" || kind === "auth" ? { blockedKind: kind } : {};
+}
 
 function restoredSelection(branch: ReturnType<SessionManager["getBranch"]>, runtime: ModelRuntime) {
   let saved: { provider: string; id: string } | undefined;
@@ -522,7 +526,24 @@ export class SessionRuntime {
   }
 
   getPendingExtensionUiRequests() {
-    return pendingOrdinaryExtensionUi(this.pendingUiRequests.values());
+    const now = Date.now();
+    return pendingOrdinaryExtensionUi(this.pendingUiRequests.values()).filter(request =>
+      request.expiresAt === undefined || request.expiresAt > now);
+  }
+
+  modelAvailability(model: AgentSessionLike["model"]) {
+    if (!model?.provider || !model.id) return;
+    const { provider, id: modelId } = model;
+    const placeholder = unavailableModels.has(model);
+    const identity = { provider, modelId, placeholder, source: "runtime" };
+    const catalog = this.inner.modelRuntime;
+    try {
+      if (!catalog.getProvider(provider)) return { ...identity, status: "unavailable", reason: "provider_unavailable" };
+      if (!catalog.getModel(provider, modelId)) return { ...identity, status: "unavailable", reason: "model_unavailable" };
+      if (!catalog.hasConfiguredAuth(provider)) return { ...identity, status: "unavailable", reason: "authentication_required" };
+      if (!placeholder) return { ...identity, status: "configured" };
+    } catch { /* A failed local lookup is not proof of unavailability. */ }
+    return placeholder ? { ...identity, status: "unavailable", reason: "unknown" } : { ...identity, status: "unknown" };
   }
 
   respondToExtensionUi(id: string, response: unknown): boolean {
@@ -730,6 +751,12 @@ export class SessionRuntime {
           autoCompactionEnabled: this.inner.autoCompactionEnabled,
           autoRetryEnabled: this.inner.autoRetryEnabled,
           model: model ? { id: model.id, provider: model.provider } : undefined,
+          modelAvailability: this.modelAvailability(model),
+          pendingExtensionUi: this.getPendingExtensionUiRequests().map(request => ({
+            id: request.id, method: request.method,
+            ...(request.method !== "editor" && blockedKindOption(request.blockedKind)),
+            ...(request.expiresAt !== undefined ? { expiresAt: request.expiresAt } : {}),
+          })),
           messageCount: 0,
           pendingMessageCount: this.inner.pendingMessageCount,
           queuedMessages: {
@@ -965,8 +992,14 @@ export class SessionRuntime {
 
       case "extension_ui_response": {
         const { type: _type, id, ...response } = command;
-        if (typeof id !== "string" || !this.respondToExtensionUi(id, response)) {
-          throw new Error("Invalid extension UI response");
+        if (typeof id !== "string" || !UI_REQUEST_ID.test(id)) {
+          throw Object.assign(new Error("Invalid UI request id"), { status: 400 });
+        }
+        if (!this.respondToExtensionUi(id, response)) {
+          if (!this.getPendingExtensionUiRequests().some(request => request.id === id)) {
+            throw Object.assign(new Error("UI request not found"), { status: 404, code: "invalid_request" });
+          }
+          throw Object.assign(new Error("Invalid extension UI response"), { status: 400 });
         }
         return null;
       }
@@ -1547,21 +1580,21 @@ export class SessionRuntime {
   private createExtensionUiContext(): ExtensionUiContextLike {
     return {
       select: (title, options, opts) => this.requestExtensionUi(
-        { method: "select", title, options, ...(opts?.timeout ? { timeout: opts.timeout } : {}) },
+        { method: "select", title, options, ...blockedKindOption(opts?.blockedKind), ...(opts?.timeout ? { timeout: opts.timeout } : {}) },
         undefined,
         (response) => "value" in response ? response.value : undefined,
         opts?.timeout,
         opts?.signal,
       ),
       confirm: (title, message, opts) => this.requestExtensionUi(
-        { method: "confirm", title, message, ...(opts?.timeout ? { timeout: opts.timeout } : {}) },
+        { method: "confirm", title, message, ...blockedKindOption(opts?.blockedKind), ...(opts?.timeout ? { timeout: opts.timeout } : {}) },
         false,
         (response) => "confirmed" in response ? response.confirmed : false,
         opts?.timeout,
         opts?.signal,
       ),
       input: (title, placeholder, opts) => this.requestExtensionUi(
-        { method: "input", title, ...(placeholder !== undefined ? { placeholder } : {}), ...(opts?.timeout ? { timeout: opts.timeout } : {}) },
+        { method: "input", title, ...blockedKindOption(opts?.blockedKind), ...(placeholder !== undefined ? { placeholder } : {}), ...(opts?.timeout ? { timeout: opts.timeout } : {}) },
         undefined,
         (response) => "value" in response ? response.value : undefined,
         opts?.timeout,

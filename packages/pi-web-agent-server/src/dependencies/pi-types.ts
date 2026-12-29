@@ -101,6 +101,7 @@ interface ExtensionRunnerLike {
 }
 
 type DialogOptionsLike = {
+  blockedKind?: import("@aoliyougei/pi-agent-contract").ExtensionUiBlockedKind;
   signal?: AbortSignal;
   timeout?: number;
 };
@@ -150,6 +151,8 @@ export interface AgentSessionLike {
   readonly model: ModelLike | undefined;
   readonly modelRuntime: {
     settleCredentialWrites: () => Promise<void>;
+    getProvider: (provider: string) => unknown;
+    hasConfiguredAuth: (provider: string) => boolean;
     getModel: (provider: string, modelId: string) => ModelLike | undefined;
     refresh: (options?: { allowNetwork?: boolean }) => Promise<unknown>;
   };

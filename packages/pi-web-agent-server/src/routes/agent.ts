@@ -208,7 +208,9 @@ export async function routeAgentRequest(
     send(response, 200, { success: true, data: result.data });
   } catch (error) {
     if (typeof error === "object" && error && "code" in error && (error.code === "request_id_conflict" || error.code === "session_locked" || error.code === "session_id_conflict" || error.code === "invalid_request")) {
-      fail(response, error, requestId);
+      if (command.type === "extension_ui_response" && error.code === "invalid_request" && "status" in error && error.status === 404) {
+        send(response, 404, agentError("invalid_request", "UI request not found", requestId));
+      } else fail(response, error, requestId);
     } else if (command.type === "prompt") {
       send(response, 500, {
         ...agentError("prompt_rejected", error instanceof Error ? error.message : String(error), requestId),

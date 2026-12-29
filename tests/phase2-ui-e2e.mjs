@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+const token = randomUUID();
 import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,10 +13,10 @@ cpSync(new URL("./fixtures/phase2-acceptance-extension.ts", import.meta.url), jo
 const { createAgentServer } = await import("/usr/local/lib/node_modules/@aoliyougei/pi-web-agent-server/dist/server.js");
 const { createAgentRouteAdapter } = await import("/usr/local/lib/node_modules/@aoliyougei/pi-web-agent-server/dist/runtime/agent-adapter.js");
 const { getRpcSession } = await import("/usr/local/lib/node_modules/@aoliyougei/pi-web-agent-server/dist/runtime/session-runtime.js");
-const app = createAgentServer({ token: "token", version: { protocolVersion: 1 }, agent: createAgentRouteAdapter() });
+const app = createAgentServer({ token, version: { protocolVersion: 1 }, agent: createAgentRouteAdapter() });
 await app.listen("127.0.0.1", 0);
 const base = `http://127.0.0.1:${app.address().port}/internal/v1/api/agent`;
-const headers = { authorization: "Bearer token", "content-type": "application/json" };
+const headers = { authorization: `Bearer ${token}`, "content-type": "application/json" };
 let sessionId;
 const post = async (path, body) => fetch(`${base}${path}`, { method: "POST", headers, body: JSON.stringify(body) });
 const pending = async (method) => {
@@ -48,24 +50,48 @@ async function eventStream() {
     async close() { controller.abort(); await reader.cancel().catch(() => {}); },
   };
 }
+let events;
 try {
   const created = await post("/new", { cwd: root, type: "ensure_session" });
   assert.equal(created.status, 200); sessionId = (await created.json()).sessionId;
-  const events = await eventStream();
+  events = await eventStream();
   await events.next((event) => event.type === "connected");
 
   const dialogCommand = post(`/${sessionId}`, { type: "prompt", message: "/phase2-dialogs" });
+  const usage = await events.next(event => event.type === 'entry_appended' && event.entry?.type === 'usage');
+  assert.equal(usage.entry.kind, 'cache_warm');
+  const stats = await (await post(`/${sessionId}`, { type: 'get_session_stats' })).json();
+  assert.equal(stats.data.usageBreakdown.byPurpose.find(b => b.purpose === 'cache_warm').usageCount, 1);
+  console.log('PASS independent SDK usage event and snapshot');
   const methods = [
     ["select", { value: "b" }], ["confirm", { confirmed: true }],
     ["input", { value: "typed" }], ["editor", { value: "edited" }],
   ];
+  const notices = [];
   for (const [method, response] of methods) {
     const request = await pending(method);
+    assert.equal(request.blockedKind, method === 'confirm' ? 'permission' : undefined);
+    const event = await events.next(item => {
+      if (item.type !== 'extension_ui_request') return false;
+      notices.push(item);
+      return item.id === request.id;
+    });
+    assert.deepEqual(event, request);
+    const url = `${base.replace(/agent$/, 'sessions')}/${sessionId}/state`;
+    const full = `${url}?pendingExtensionUi=full`;
+    assert.equal((await fetch(full)).status, 401);
+    const read = async path => (await (await fetch(path, { headers })).json()).state.pendingExtensionUi;
+    const summary = [{id:request.id,method,...(request.expiresAt ? {expiresAt:request.expiresAt}:{}),...(request.blockedKind ? {blockedKind:request.blockedKind}:{})}];
+    assert.deepEqual(await read(url), summary);
+    assert.deepEqual(await read(`${full}&pendingExtensionUi=other`),summary);
+    const restored = await fetch(full, { headers });
+    assert.match(restored.headers.get('cache-control') ?? '', /no-store/);
+    assert.deepEqual((await restored.json()).state.pendingExtensionUi,[request]);
     const answered = await post(`/${sessionId}/extension-ui/${request.id}/response`, response);
     assert.equal(answered.status, 200);
+    assert.ok(!(await read(full)).some(item => item.id === request.id));
   }
   assert.equal((await dialogCommand).status, 200);
-  const notices = [];
   while (!notices.some((event) => event.method === "notify" && event.message === "b:true:typed:edited")) {
     notices.push(await events.next((event) => event.type === "extension_ui_request"));
   }
@@ -90,10 +116,14 @@ try {
   assert.ok(closed.revision > current.revision);
   assert.equal((await customCommand).status, 200);
   await events.next((event) => event.method === "notify" && event.message === `custom:${keys.join(",")}`);
-  await events.close();
+
   console.log("PASS extension-ui-e2e: ordinary methods round-trip and fire-and-forget events");
   console.log("PASS custom-ui-e2e: frame/input/stale revision/close keyboard round-trip");
+} catch (error) {
+  console.error(error);
+  throw error;
 } finally {
+  await events?.close();
   if (sessionId) await getRpcSession(sessionId)?.shutdown();
   await app.close();
   rmSync(root, { recursive: true, force: true });

@@ -87,12 +87,15 @@ try {
     const detail = await call(`/api/sessions/${sid}`);
     assert.ok(JSON.stringify(detail.context.messages).includes('historical marker'));
     assert.deepEqual(detail.context.model,{provider:ultra,modelId:id});
+    assert.deepEqual(detail.modelAvailability,{provider:ultra,modelId:id,source:'history',status:'unknown'});
+    assert.deepEqual(await call(`/api/sessions/${sid}/state?pendingExtensionUi=full`),{running:false});
     const result = await cmd('prompt',{message:'must not execute'},false);
     await until(async()=>!(await state()).isPromptRunning);
     console.log('fallback available:',available,'rejected:',result.error?.code,'substitute calls:',calls);
     assert.equal(calls,0); assert.equal(result.accepted,false); assert.equal(result.error.code,'prompt_rejected');
     assert.ok(result.error.message.includes(`${ultra}/${id}`));
     assert.deepEqual((await state()).model,{provider:ultra,id});
+    assert.deepEqual((await state()).modelAvailability,{provider:ultra,modelId:id,source:'runtime',status:'unavailable',placeholder:true,reason:'provider_unavailable'});
     for (const type of ['compact','steer','follow_up']) {
       const failure = await cmd(type,type==='compact'?{}:{message:'blocked'},false);
       assert.ok(failure.error.message.includes(`${ultra}/${id}`));
@@ -107,6 +110,10 @@ try {
   await cmd('prompt',{message:'explicit switch'}); await until(async()=>!(await state()).isPromptRunning);
   assert.equal(calls,1); await stop(); await start();
   assert.deepEqual((await state()).model,{provider:'local',id:'echo'});
+  assert.equal((await state()).modelAvailability.status,'configured');
+  const snapshot = await call(`/api/sessions/${sid}`);
+  assert.deepEqual(snapshot.modelAvailability,(await state()).modelAvailability);
+  assert.deepEqual(snapshot.stats.usageBreakdown,(await cmd('get_session_stats')).data.usageBreakdown);
   assert.ok(readFileSync(auth,'utf8')===original);
   console.log('PASS explicit switch, calls:',calls,'cold restart, historical credential unchanged');
   await stop();

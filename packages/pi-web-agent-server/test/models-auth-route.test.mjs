@@ -221,7 +221,9 @@ test("model listing, discovery, catalog, and connection testing stay inside Agen
 
   const models = await json(await request(base, `/internal/v1/api/models?cwd=${encodeURIComponent(agentDir)}`));
   assert.equal(models.status, 200);
-  assert.deepEqual(models.body.modelList, [{ id: "local-model", name: "Local Model", provider: "local" }]);
+  assert.deepEqual(models.body.modelList.map(({ metadata, ...identity }) => identity), [{ id: "local-model", name: "Local Model", provider: "local" }]);
+  assert.equal(models.body.modelList[0].metadata.contextWindow, 4096);
+  assert.equal(models.body.modelList[0].metadata.maxTokens, 256);
   assert.equal(JSON.stringify(models.body).includes(secret), false);
 
   writeFileSync(join(agentDir, "models.json"), JSON.stringify({ providers: { local: { ...provider, api: undefined } } }), { mode: 0o600 });

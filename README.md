@@ -5,7 +5,7 @@ in `source/upstream/pi` and the backend packages in `packages/`.
 
 | Component | Version |
 | --- | --- |
-| Project / Agent Server | 0.5.0 |
+| Project / Agent Server | 0.6.0 |
 | Official Pi | 1.11.0 |
 | Contract / wire protocol | 0.1.0 / v1 |
 
@@ -66,6 +66,11 @@ See [the interface and cold-navigation guide](docs/project-session-discovery.md)
 including the shared session-lock requirement for multiple RPC/CLI processes.
 
 ## Upgrade notes
+
+[0.6.0 release notes](docs/releases/0.6.0.md): optional effective chat metadata,
+model availability, full-file usage breakdowns and pending dialog summaries.
+Only request `pendingExtensionUi=full` on passive session state when recovering
+missing dialog content. Do not log or cache full responses.
 
 The Pi-only Google AI Ultra OAuth client is not included. Other Google providers
 are independent. Historical sessions whose saved model is unavailable remain

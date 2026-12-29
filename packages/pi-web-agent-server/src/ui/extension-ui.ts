@@ -3,6 +3,7 @@ import type {
   OrdinaryExtensionUiRequest,
 } from "@aoliyougei/pi-agent-contract";
 
+export const UI_REQUEST_ID = /^[A-Za-z0-9-]{1,128}$/;
 const BLOCKING_METHODS = new Set(["select", "confirm", "input", "editor"]);
 
 export function pendingOrdinaryExtensionUi(events: Iterable<{ type: string; [key: string]: unknown }>): OrdinaryExtensionUiRequest[] {

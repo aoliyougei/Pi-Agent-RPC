@@ -156,6 +156,8 @@ async function detail(request: IncomingMessage, response: ServerResponse, id: st
     leafId,
     tree: projectTreeForResponse(manager.getTree() as never),
     context,
+    modelAvailability: runtime ? runtime.modelAvailability(runtime.inner.model)
+      : context.model?.provider && context.model.modelId ? { provider: context.model.provider, modelId: context.model.modelId, status: "unknown", source: "history" } : undefined,
     stats,
     totalActiveMs: computeSessionTotalActiveMs(entries),
     ...(toolNames !== undefined ? { toolNames } : {}),
@@ -328,10 +330,15 @@ async function exportHtml(request: IncomingMessage, response: ServerResponse, id
   response.end(exported.html);
 }
 
-async function state(response: ServerResponse, id: string): Promise<void> {
+async function state(request: IncomingMessage, response: ServerResponse, id: string): Promise<void> {
+  const modes = new URL(request.url ?? "/", "http://localhost").searchParams.getAll("pendingExtensionUi");
+  const full = modes.length === 1 && modes[0] === "full";
+  if (full) response.setHeader("cache-control", "no-store");
   const runtime = getRpcSession(id);
   if (runtime?.isAlive()) {
-    send(response, 200, { running: true, state: await runtime.send({ type: "get_state" }) });
+    const snapshot = await runtime.send({ type: "get_state" }) as Record<string, unknown>;
+    if (full) snapshot.pendingExtensionUi = runtime.getPendingExtensionUiRequests();
+    send(response, 200, { running: true, state: snapshot });
     return;
   }
   if (!await resolveSessionPath(id)) { send(response, 404, { error: "Session not found" }); return; }
@@ -366,7 +373,7 @@ export async function routeSessions(request: IncomingMessage, response: ServerRe
   if (!id) { send(response, 400, { error: "Invalid session id" }); return true; }
   try {
     if (request.method === "GET" && match[2] === "/context") await context(request, response, id);
-    else if (request.method === "GET" && match[2] === "/state") await state(response, id);
+    else if (request.method === "GET" && match[2] === "/state") await state(request, response, id);
     else if (request.method === "GET" && match[2] === "/export") await exportHtml(request, response, id);
     else if (request.method === "GET" && !match[2]) await detail(request, response, id);
     else if (request.method === "PATCH" && !match[2]) await rename(request, response, id);

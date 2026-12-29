@@ -5,7 +5,7 @@ cd "$ROOT"
 node --input-type=commonjs - <<'NODE'
 const assert = require('node:assert/strict');
 const {pi, project} = require('./SOURCE_MANIFEST.json');
-assert.equal(project.version, '0.5.0');
+assert.equal(project.version, '0.6.0');
 assert.equal(pi.version, '1.11.0');
 assert.equal(pi.revision, '968e93846beaa5c881d32ed95dd8b7be072e323f');
 assert.equal(pi.path, 'source/upstream/pi');

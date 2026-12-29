@@ -168,7 +168,9 @@ test("session stats cover the full file independently of the displayed tail", ()
     },
   });
 
-  assert.deepEqual(computeSessionStats(entries), {
+  const { usageBreakdown, ...totals } = computeSessionStats(entries);
+  assert.deepEqual(usageBreakdown.byPurpose.map(b => [b.purpose, b.totalTokens]), [["conversation", 10], ["compaction", 100]]);
+  assert.deepEqual(totals, {
     userMessages: 50,
     assistantMessages: 50,
     toolCalls: 1,

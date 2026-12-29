@@ -9,7 +9,7 @@ import { flattenModelsDevCatalog, recommendModelCatalogPreset, searchModelCatalo
 import { resolveModelDiscoveryAuth } from "../dependencies/model-discovery-auth.js";
 import { buildModelsListUrl, parseDiscoveredModels } from "../dependencies/model-discovery.js";
 import { MASKED_API_KEY, maskModelsConfig, readModelsConfig, writeModelsConfig } from "../dependencies/models-config-store.js";
-import { loadModelsWithCache, withModelRuntimeError, withSafeModelLoadFailure, type ModelsData } from "../dependencies/models-cache.js";
+import { loadModelsWithCache, modelMetadata, withModelRuntimeError, withSafeModelLoadFailure, type ModelsData } from "../dependencies/models-cache.js";
 import { resolveVisibleModels, selectInitialModelScope } from "../dependencies/model-scope.js";
 import { projectTrustReloadOptions } from "../dependencies/project-trust.js";
 import { readJson } from "./agent.js";
@@ -48,7 +48,17 @@ async function loadModels(cwd: string): Promise<ModelsData> {
   const trust = projectTrustReloadOptions(cwd, agentDir);
   const services = await createAgentSessionServices({ cwd, agentDir, ...(trust ? { resourceLoaderReloadOptions: trust } : {}) });
   const scope = await resolveVisibleModels(services.modelRuntime, services.settingsManager.getEnabledModels());
-  const models = scope.visible.map((model) => ({ id: model.id, name: model.name, provider: model.provider }))
+  const recommendations = new Map<string, string | undefined>();
+  const models = scope.visible.map((model) => {
+    const { id, name, provider } = model;
+    if (!recommendations.has(provider)) {
+      let recommended: string | undefined;
+      try { recommended = services.modelRuntime.getProvider(provider)?.getDefaultModelId?.(); }
+      catch { /* Optional provider hints must not break the catalog. */ }
+      recommendations.set(provider, recommended);
+    }
+    return { id, name, provider, metadata: modelMetadata(model, recommendations.get(provider)) };
+  })
     .sort((a, b) => modelNameCollator.compare(a.name || a.id, b.name || b.id) || modelNameCollator.compare(a.provider, b.provider) || modelNameCollator.compare(a.id, b.id));
   const names: Record<string, string> = {}, levels: Record<string, string[]> = {}, maps: Record<string, Record<string, string | null>> = {};
   for (const model of scope.visible) {

@@ -21,7 +21,7 @@ const app = createAgentServer({
   eventBufferCapacity,
   version: {
     protocolVersion: PROTOCOL_VERSION,
-    serverVersion: "0.5.0",
+    serverVersion: "0.6.0",
     piVersion: "1.11.0",
     piRevision: "968e93846beaa5c881d32ed95dd8b7be072e323f",
     capabilities: [...REQUIRED_CAPABILITIES, ...OPTIONAL_CAPABILITIES],

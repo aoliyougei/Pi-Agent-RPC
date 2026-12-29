@@ -47,7 +47,7 @@ try {
   assert.equal((await fetch(`${base}/internal/v1/version`, { headers: { authorization: "Bearer wrong" } })).status, 401);
   assert.equal((await fetch(`${base}/internal/v1/health/ready`, { headers })).status, 200);
   const version = await (await fetch(`${base}/internal/v1/version`, { headers })).json();
-  assert.equal(version.serverVersion, "0.5.0");
+  assert.equal(version.serverVersion, "0.6.0");
   assert.equal(version.piVersion, "1.11.0");
   assert.equal(version.protocolVersion, 1);
   assert.equal(version.piRevision, "968e93846beaa5c881d32ed95dd8b7be072e323f");

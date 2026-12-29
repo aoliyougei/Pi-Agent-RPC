@@ -1,9 +1,9 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { agentError, type OrdinaryExtensionUiRequest } from "@aoliyougei/pi-agent-contract";
+import { UI_REQUEST_ID } from "../ui/extension-ui.js";
 import type { AgentRouteAdapter, AgentRouteRuntime } from "./agent.js";
 
 const SESSION_ID = /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/;
-const REQUEST_ID = /^[A-Za-z0-9-]{1,128}$/;
 
 type UiRuntime = AgentRouteRuntime & {
   getPendingExtensionUiRequests(): OrdinaryExtensionUiRequest[];
@@ -57,7 +57,7 @@ export async function routeExtensionUi(
   if (responding && request.method === "POST") {
     let uiRequestId: string;
     try { uiRequestId = decodeURIComponent(responding[2]); } catch { uiRequestId = ""; }
-    if (!REQUEST_ID.test(uiRequestId)) {
+    if (!UI_REQUEST_ID.test(uiRequestId)) {
       send(response, 400, agentError("invalid_request", "Invalid UI request id", requestId));
       return true;
     }

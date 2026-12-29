@@ -65,6 +65,46 @@ test("rejects wrong response shapes without settling the dialog", async (t) => {
   assert.equal(await result, false);
 });
 
+test("ordinary UI HTTP commands distinguish malformed, missing and internal failures", async (t) => {
+  const session = runtime();
+  const secret = crypto.randomUUID();
+  const agent = {
+    open: async id => id === "session-1" ? session : null,
+    async send(id, command) {
+      if (id === "fault") throw Object.assign(new Error("private fault"), { status: 404 });
+      if (id !== "session-1") return { found: false };
+      return { found: true, data: await session.send(command) };
+    },
+  };
+  const app = createAgentServer({ token: secret, version, agent });
+  await app.listen("127.0.0.1", 0);
+  t.after(async () => { session.destroy(); await app.close(); });
+  const base = `http://127.0.0.1:${app.address().port}/internal/v1/api/agent`;
+  const post = async (sid, id, payload, direct = false) => {
+    const url = `${base}/${sid}` + (direct ? `/extension-ui/${encodeURIComponent(id)}/response` : "");
+    const res = await fetch(url, { method: "POST", headers: { authorization: `Bearer ${secret}`, "content-type": "application/json" },
+      body: JSON.stringify(direct ? payload : { type: "extension_ui_response", id, ...payload }) });
+    const body = await res.json();
+    if (res.status === 500) assert.equal(body.error.message, "Internal error");
+    return [res.status, body.error?.code];
+  };
+  const valid = { confirmed: true };
+  assert.deepEqual(await post("fault", "abc", valid), [500, "internal_error"]);
+  assert.deepEqual(await post("missing", "abc", valid), [404, "session_not_found"]);
+  const ui = session.createExtensionUiContext();
+  const done = ui.confirm("test", "test");
+  const { id } = await pending(session, "confirm");
+  for (const direct of [true, false]) {
+    assert.deepEqual(await post("session-1", "bad_id", valid, direct), [400, "invalid_request"]);
+    assert.deepEqual(await post("session-1", id, { value: "wrong" }, direct), [400, "invalid_request"]);
+    assert.equal((await pending(session, "confirm")).id, id);
+  }
+  const replies = await Promise.all([post("session-1", id, valid), post("session-1", id, valid)]);
+  assert.deepEqual(replies.sort(), [[200, undefined], [404, "invalid_request"]]);
+  assert.equal(await done, true);
+  for (const direct of [true, false]) assert.deepEqual(await post("session-1", id, valid, direct), [404, "invalid_request"]);
+});
+
 test("timeout and abort remove pending dialogs and preserve default values", async (t) => {
   const session = runtime();
   t.after(() => session.destroy());

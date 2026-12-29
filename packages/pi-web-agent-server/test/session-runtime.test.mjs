@@ -27,6 +27,44 @@ function makePromptInner(prompt) {
   };
 }
 
+test("availability is bound to selection; only consult local registration and auth snapshots", async t => {
+  const inner = makePromptInner();
+  const wrapper = new SessionRuntime(inner);
+  t.after(() => wrapper.destroy());
+  inner.model = { provider: 'p', id: 'virtual' };
+  inner.modelRuntime = { getProvider: () => ({}), getModel: () => inner.model, hasConfiguredAuth: () => true, settleCredentialWrites: async () => {} };
+  const read = async () => (await wrapper.send({type:'get_state'})).modelAvailability;
+  assert.deepEqual(await read(), { provider:'p', modelId:'virtual', source:'runtime', status:'configured', placeholder:false });
+  inner.model = {provider:'p', id:'other'};
+  inner.modelRuntime.hasConfiguredAuth = () => false;
+  assert.equal((await read()).reason, 'authentication_required');
+  assert.equal((await read()).modelId, 'other');
+  inner.modelRuntime.getModel = () => undefined;
+  assert.equal((await read()).reason, 'model_unavailable');
+  inner.modelRuntime.getProvider = () => undefined;
+  assert.equal((await read()).reason, 'provider_unavailable');
+});
+
+test("simultaneous ordinary requests expose summaries only and cannot be answered twice", async t => {
+  const wrapper = new SessionRuntime(makePromptInner());
+  t.after(() => wrapper.destroy());
+  const ui = wrapper.createExtensionUiContext();
+  const abort = new AbortController();
+  const opts = { signal:abort.signal, timeout:30000, blockedKind:'auth' };
+  const dialogs = [ui.input('private','hint',opts),ui.editor('private','private',opts),ui.select('private',['a'],{...opts,blockedKind:'invalid'}),ui.confirm('private','private',{...opts,blockedKind:'permission'})];
+  const live = wrapper.getPendingExtensionUiRequests();
+  const state = async () => (await wrapper.send({type:'get_state'})).pendingExtensionUi;
+  assert.deepEqual(await state(), live.map(({id,method,expiresAt}) => ({id,method,expiresAt,...(method==='input'?{blockedKind:'auth'}:method==='confirm'?{blockedKind:'permission'}:{})})));
+  assert.equal(wrapper.respondToExtensionUi(live[0].id,{confirmed:true}),false);
+  assert.equal(wrapper.respondToExtensionUi(live[0].id,{value:'a'}),true);
+  assert.equal(wrapper.respondToExtensionUi(live[0].id,{value:'b'}),false);
+  assert.equal((await state()).length,3);
+  abort.abort(); await Promise.all(dialogs);
+  assert.deepEqual(await state(),[]);
+  await ui.confirm('expire','test',{timeout:5});
+  assert.deepEqual(await state(),[]);
+});
+
 test("manual compaction uses only its own manual aborted event, not exception text", async () => {
   const inner = makePromptInner(async () => {});
   const listeners = new Set();

@@ -75,6 +75,7 @@ export interface AssistantMessage {
   role: "assistant";
   content: AssistantContentBlock[];
   model: string;
+  responseModel?: string;
   provider: string;
   stopReason?: string;
   errorMessage?: string;
@@ -121,6 +122,7 @@ export type ExtensionUiRequest =
       type: "extension_ui_request";
       id: string;
       method: "select";
+      blockedKind?: import("@aoliyougei/pi-agent-contract").ExtensionUiBlockedKind;
       title: string;
       options: string[];
       timeout?: number;
@@ -130,6 +132,7 @@ export type ExtensionUiRequest =
       type: "extension_ui_request";
       id: string;
       method: "confirm";
+      blockedKind?: import("@aoliyougei/pi-agent-contract").ExtensionUiBlockedKind;
       title: string;
       message: string;
       timeout?: number;
@@ -139,6 +142,7 @@ export type ExtensionUiRequest =
       type: "extension_ui_request";
       id: string;
       method: "input";
+      blockedKind?: import("@aoliyougei/pi-agent-contract").ExtensionUiBlockedKind;
       title: string;
       placeholder?: string;
       timeout?: number;
@@ -277,7 +281,7 @@ export interface SessionInfoEntry extends SessionEntryBase {
 }
 
 export type SessionEntry =
-  | (SessionEntryBase & { type: "usage"; usage: AgentUsage })
+  | (SessionEntryBase & { type: "usage"; usage: AgentUsage; kind?: string; provider?: string; model?: string })
   | SessionMessageEntry
   | ThinkingLevelChangeEntry
   | ModelChangeEntry

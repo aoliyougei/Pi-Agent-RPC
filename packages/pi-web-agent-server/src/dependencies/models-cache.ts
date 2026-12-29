@@ -1,6 +1,52 @@
+import type { Api, Model } from "@earendil-works/pi-ai";
+
+type Cost = Model<Api>["cost"];
+function validRate(n: number) { return Number.isFinite(n) && n >= 0; }
+function rates(value: Cost) {
+  if (!value) return;
+  const { input, output, cacheRead, cacheWrite } = value;
+  if ([input, output, cacheRead, cacheWrite].every(validRate)) return { input, output, cacheRead, cacheWrite };
+}
+
+function pricing(cost: Cost) {
+  const base = rates(cost);
+  if (!base || (cost.imageOutput !== undefined && !validRate(cost.imageOutput))) return;
+  const tiers = [];
+  if (cost.tiers !== undefined) {
+    if (!Array.isArray(cost.tiers)) return;
+    const thresholds = new Set<number>();
+    for (const tier of cost.tiers) {
+      const prices = rates(tier);
+      if (!prices) return;
+      const { inputTokensAbove } = tier;
+      if (!Number.isSafeInteger(inputTokensAbove) || inputTokensAbove < 0 || thresholds.has(inputTokensAbove)) return;
+      thresholds.add(inputTokensAbove);
+      tiers.push({ inputTokensAbove, ...prices });
+    }
+  }
+  return { currency: "USD" as const, unitTokens: 1000000 as const, ...base,
+    ...(cost.imageOutput !== undefined ? { imageOutput: cost.imageOutput } : {}), ...(tiers.length ? { tiers } : {}) };
+}
+
+export function modelMetadata(model: Model<Api>, recommended?: string) {
+  const { contextWindow, maxTokens, reasoning, rank } = model;
+  const label = typeof model.label === "string" ? model.label.replace(/\p{Cc}/gu, "").trim().slice(0, 128) : undefined;
+  const input = Array.isArray(model.input) ? model.input.filter(x => x === "text" || x === "image") : [];
+  const price = pricing(model.cost);
+  return {
+    type: "chat" as const,
+    ...(Number.isSafeInteger(contextWindow) && contextWindow > 0 ? { contextWindow } : {}),
+    ...(Number.isSafeInteger(maxTokens) && maxTokens > 0 ? { maxTokens } : {}),
+    ...(typeof reasoning === "boolean" ? { reasoning } : {}),
+    ...(Number.isFinite(rank) ? { rank } : {}), ...(label ? { label } : {}),
+    ...(input.length ? { input } : {}), ...(price ? { pricing: price } : {}),
+    ...(typeof recommended === "string" && recommended.trim() ? { providerRecommended: recommended === model.id } : {}),
+  };
+}
+
 export interface ModelsData {
   models: Record<string, string>;
-  modelList: { id: string; name: string; provider: string }[];
+  modelList: { id: string; name: string; provider: string; metadata?: ReturnType<typeof modelMetadata> }[];
   defaultModel: { provider: string; modelId: string } | null;
   thinkingLevels: Record<string, string[]>;
   thinkingLevelMaps: Record<string, Record<string, string | null>>;
