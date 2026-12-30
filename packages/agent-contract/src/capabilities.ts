@@ -6,7 +6,7 @@ export const REQUIRED_CAPABILITIES = [
   "session-locks",
 ] as const;
 
-export const OPTIONAL_CAPABILITIES = ["project-session-discovery"] as const;
+export const OPTIONAL_CAPABILITIES = ["project-session-discovery", "session-activity-analytics"] as const;
 
 // Capability negotiation must tolerate additions from newer servers.
 export type AgentCapability = string;

@@ -10,7 +10,7 @@ import { routeGit } from "./routes/git.js";
 import { routeModels } from "./routes/models.js";
 import { routePush, type PushAdapter } from "./routes/push.js";
 import { routeResources, type ResourceAdapter } from "./routes/resources.js";
-import { routeSessions } from "./routes/sessions.js";
+import { sessionAnalytics, routeSessions } from "./routes/sessions.js";
 import { routeSsh } from "./routes/ssh.js";
 import { routeSubagents } from "./routes/subagents.js";
 import { routeWorktrees } from "./routes/worktrees.js";
@@ -78,7 +78,8 @@ export async function routeRequest(
     let id: string;
     try { id = decodeURIComponent(sessionMatch[1]); }
     catch { throw Object.assign(new Error("Invalid session id"), { status: 400, code: "invalid_request" }); }
-    if (!["new", "running", "settings", "profiles"].includes(id)) {
+    const analytics = request.method === "GET" && /^\/internal\/v1\/api\/sessions\/[^/]+\/analytics$/.test(path);
+    if (analytics || !["new", "running", "settings", "profiles"].includes(id)) {
       const file = await resolveSessionPath(id);
       const runtime = getRpcSession(id);
       if (runtime?.isAlive()) assertSessionFileIdentity(runtime.sessionFile, id);
@@ -86,6 +87,7 @@ export async function routeRequest(
       if (scopeHint !== null && runtime?.isAlive() && !file && runtime.cwd !== currentSessionCwd()) {
         throw Object.assign(new Error("Session is outside the selected lookup scope"), { status: 403, code: "invalid_request" });
       }
+      if (analytics) return sessionAnalytics(request, response, id, file, options.ready);
     }
   }
   if (await routeAuth(request, response, path, options.modelAuth)) return;

@@ -20,6 +20,9 @@ import {
   resolveSessionIdByPath,
   resolveSessionPath,
 } from "../dependencies/session-reader.js";
+import { agentError } from "@aoliyougei/pi-agent-contract";
+import { ActivityError } from "../dependencies/session-activity.js";
+import { readSessionActivity } from "../dependencies/session-activity-reader.js";
 import { computeSessionStats } from "../dependencies/session-stats.js";
 import { computeSessionTotalActiveMs } from "../dependencies/session-timing.js";
 import { generateSessionTitle } from "../dependencies/session-title.js";
@@ -59,6 +62,28 @@ function sessionId(raw: string): string | null {
   } catch {
     return null;
   }
+}
+
+export async function sessionAnalytics(request: IncomingMessage, response: ServerResponse, id: string, file: string | null, ready: () => boolean) {
+  response.setHeader("cache-control", "no-store");
+  const requestId = request.headers["x-request-id"]?.toString() ?? "unknown";
+  if (!SESSION_ID.test(id)) return send(response, 400, agentError("invalid_request", "Invalid session id", requestId));
+  if (response.destroyed) return;
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  response.once("close", cancel);
+  try {
+    const json = await readSessionActivity(id, file, controller.signal, ready);
+    if (response.destroyed) return;
+    response.writeHead(200, { "content-type": "application/json; charset=utf-8" });
+    response.end(json);
+  } catch (error) {
+    if (response.destroyed || locked(response, request, error)) return;
+    if (error instanceof ActivityError) send(response, error.status, agentError(error.code, error.message, requestId));
+    else if (["ENOENT", "ENOTDIR", "ELOOP", "ESTALE"].includes((error as NodeJS.ErrnoException)?.code ?? "")) {
+      send(response, 409, agentError("analytics_session_changed", "Session changed during analysis", requestId));
+    } else send(response, 500, agentError("internal_error", "Internal error", requestId));
+  } finally { response.off("close", cancel); }
 }
 
 async function attachWorkspaceIdentities(sessions: SessionInfo[]): Promise<SessionInfo[]> {

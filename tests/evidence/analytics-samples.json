@@ -1,0 +1,3400 @@
+{
+  "success": {
+    "status": 200,
+    "body": {
+      "sessionId": "success",
+      "scope": "session_file_all_entries",
+      "source": "session_file",
+      "snapshotAt": "2026-12-29T04:24:02.882Z",
+      "complete": true,
+      "tools": {
+        "total": 3,
+        "success": 1,
+        "errorResults": 1,
+        "unresolved": 1,
+        "byName": [
+          {
+            "name": "edit",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "read",
+            "calls": 1,
+            "success": 1,
+            "errorResults": 0,
+            "unresolved": 0
+          },
+          {
+            "name": "write",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 1,
+            "unresolved": 0
+          }
+        ],
+        "byNameTruncated": false
+      },
+      "files": {
+        "uniqueFiles": 3,
+        "uniqueSuccessfulFiles": 1,
+        "reads": {
+          "attempts": 1,
+          "success": 1,
+          "errors": 0,
+          "unresolved": 0
+        },
+        "edits": {
+          "attempts": 1,
+          "success": 0,
+          "errors": 0,
+          "unresolved": 1
+        },
+        "writes": {
+          "attempts": 1,
+          "success": 0,
+          "errors": 1,
+          "unresolved": 0
+        },
+        "byPath": [
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/x.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 1,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/x2.ts",
+            "reads": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "edits": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/y.ts",
+            "reads": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 1,
+              "unresolved": 0
+            }
+          }
+        ],
+        "byPathTruncated": false,
+        "unattributedOperations": 0
+      },
+      "diagnostics": {
+        "malformedCalls": 0,
+        "duplicateResults": 0,
+        "orphanResults": 0,
+        "ambiguousCalls": 0,
+        "skippedEntries": 0
+      }
+    }
+  },
+  "empty": {
+    "status": 200,
+    "body": {
+      "sessionId": "empty",
+      "scope": "session_file_all_entries",
+      "source": "session_file",
+      "snapshotAt": "2026-12-29T04:24:02.969Z",
+      "complete": true,
+      "tools": {
+        "total": 0,
+        "success": 0,
+        "errorResults": 0,
+        "unresolved": 0,
+        "byName": [],
+        "byNameTruncated": false
+      },
+      "files": {
+        "uniqueFiles": 0,
+        "uniqueSuccessfulFiles": 0,
+        "reads": {
+          "attempts": 0,
+          "success": 0,
+          "errors": 0,
+          "unresolved": 0
+        },
+        "edits": {
+          "attempts": 0,
+          "success": 0,
+          "errors": 0,
+          "unresolved": 0
+        },
+        "writes": {
+          "attempts": 0,
+          "success": 0,
+          "errors": 0,
+          "unresolved": 0
+        },
+        "byPath": [],
+        "byPathTruncated": false,
+        "unattributedOperations": 0
+      },
+      "diagnostics": {
+        "malformedCalls": 0,
+        "duplicateResults": 0,
+        "orphanResults": 0,
+        "ambiguousCalls": 0,
+        "skippedEntries": 0
+      }
+    }
+  },
+  "partial": {
+    "status": 200,
+    "body": {
+      "sessionId": "partial",
+      "scope": "session_file_all_entries",
+      "source": "session_file",
+      "snapshotAt": "2026-12-29T04:24:03.034Z",
+      "complete": false,
+      "tools": {
+        "total": 3,
+        "success": 1,
+        "errorResults": 1,
+        "unresolved": 1,
+        "byName": [
+          {
+            "name": "edit",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "read",
+            "calls": 1,
+            "success": 1,
+            "errorResults": 0,
+            "unresolved": 0
+          },
+          {
+            "name": "write",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 1,
+            "unresolved": 0
+          }
+        ],
+        "byNameTruncated": false
+      },
+      "files": {
+        "uniqueFiles": 3,
+        "uniqueSuccessfulFiles": 1,
+        "reads": {
+          "attempts": 1,
+          "success": 1,
+          "errors": 0,
+          "unresolved": 0
+        },
+        "edits": {
+          "attempts": 1,
+          "success": 0,
+          "errors": 0,
+          "unresolved": 1
+        },
+        "writes": {
+          "attempts": 1,
+          "success": 0,
+          "errors": 1,
+          "unresolved": 0
+        },
+        "byPath": [
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/x.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 1,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/x2.ts",
+            "reads": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "edits": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/y.ts",
+            "reads": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 1,
+              "unresolved": 0
+            }
+          }
+        ],
+        "byPathTruncated": false,
+        "unattributedOperations": 0
+      },
+      "diagnostics": {
+        "malformedCalls": 0,
+        "duplicateResults": 0,
+        "orphanResults": 0,
+        "ambiguousCalls": 0,
+        "skippedEntries": 1
+      },
+      "incompleteReason": "incomplete_tail"
+    }
+  },
+  "truncated": {
+    "status": 200,
+    "body": {
+      "sessionId": "truncated",
+      "scope": "session_file_all_entries",
+      "source": "session_file",
+      "snapshotAt": "2026-12-29T04:24:03.169Z",
+      "complete": true,
+      "tools": {
+        "total": 202,
+        "success": 0,
+        "errorResults": 0,
+        "unresolved": 202,
+        "byName": [
+          {
+            "name": "read",
+            "calls": 101,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 101
+          },
+          {
+            "name": "ext0",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext1",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext10",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext100",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext11",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext12",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext13",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext14",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext15",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext16",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext17",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext18",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext19",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext2",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext20",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext21",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext22",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext23",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext24",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext25",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext26",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext27",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext28",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext29",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext3",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext30",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext31",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext32",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext33",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext34",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext35",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext36",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext37",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext38",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext39",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext4",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext40",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext41",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext42",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext43",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext44",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext45",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext46",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext47",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext48",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext49",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext5",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext50",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext51",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext52",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext53",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext54",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext55",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext56",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext57",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext58",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext59",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext6",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext60",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext61",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext62",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext63",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext64",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext65",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext66",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext67",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext68",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext69",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext7",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext70",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext71",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext72",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext73",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext74",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext75",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext76",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext77",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext78",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext79",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext8",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext80",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext81",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext82",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext83",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext84",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext85",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext86",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext87",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext88",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext89",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext9",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext90",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext91",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext92",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext93",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext94",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext95",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext96",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          },
+          {
+            "name": "ext97",
+            "calls": 1,
+            "success": 0,
+            "errorResults": 0,
+            "unresolved": 1
+          }
+        ],
+        "byNameTruncated": true,
+        "otherCalls": 2
+      },
+      "files": {
+        "uniqueFiles": 101,
+        "uniqueSuccessfulFiles": 0,
+        "reads": {
+          "attempts": 101,
+          "success": 0,
+          "errors": 0,
+          "unresolved": 101
+        },
+        "edits": {
+          "attempts": 0,
+          "success": 0,
+          "errors": 0,
+          "unresolved": 0
+        },
+        "writes": {
+          "attempts": 0,
+          "success": 0,
+          "errors": 0,
+          "unresolved": 0
+        },
+        "byPath": [
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p0.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p1.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p10.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p100.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p11.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p12.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p13.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p14.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p15.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p16.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p17.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p18.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p19.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p2.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p20.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p21.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p22.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p23.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p24.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p25.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p26.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p27.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p28.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p29.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p3.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p30.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p31.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p32.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p33.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p34.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p35.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p36.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p37.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p38.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p39.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p4.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p40.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p41.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p42.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p43.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p44.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p45.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p46.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p47.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p48.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p49.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p5.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p50.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p51.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p52.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p53.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p54.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p55.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p56.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p57.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p58.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p59.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p6.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p60.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p61.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p62.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p63.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p64.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p65.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p66.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p67.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p68.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p69.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p7.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p70.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p71.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p72.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p73.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p74.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p75.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p76.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p77.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p78.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p79.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p8.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p80.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p81.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p82.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p83.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p84.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p85.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p86.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p87.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p88.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p89.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p9.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p90.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p91.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p92.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p93.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p94.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p95.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p96.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p97.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          },
+          {
+            "workspaceKind": "local",
+            "workspaceId": "local-1",
+            "path": "/project/src/p98.ts",
+            "reads": {
+              "attempts": 1,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 1
+            },
+            "edits": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            },
+            "writes": {
+              "attempts": 0,
+              "success": 0,
+              "errors": 0,
+              "unresolved": 0
+            }
+          }
+        ],
+        "byPathTruncated": true,
+        "unattributedOperations": 0
+      },
+      "diagnostics": {
+        "malformedCalls": 0,
+        "duplicateResults": 0,
+        "orphanResults": 0,
+        "ambiguousCalls": 0,
+        "skippedEntries": 0
+      }
+    }
+  },
+  "error": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "analytics_unsupported_format",
+        "message": "Unsupported session format",
+        "requestId": "r1-sample"
+      }
+    }
+  }
+}

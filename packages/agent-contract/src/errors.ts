@@ -12,6 +12,12 @@ export type AgentErrorCode =
   | "agent_unavailable"
   | "agent_timeout"
   | "resync_required"
+  | "analytics_session_changed"
+  | "analytics_unsupported_format"
+  | "analytics_unavailable"
+  | "analytics_limit_exceeded"
+  | "analytics_busy"
+  | "analytics_timeout"
   | "internal_error";
 
 export interface AgentErrorBody {

@@ -6,6 +6,7 @@ import { KeybindingsManager as TuiKeybindingsManager, TUI_KEYBINDINGS } from "@e
 import { randomUUID } from "crypto";
 import { existsSync, mkdirSync, realpathSync, writeFileSync } from "fs";
 import { computeSessionStats } from "../dependencies/session-stats.js";
+import { notifyAcceptedPrompt } from "../dependencies/session-activity-priority.js";
 import { dirname, resolve } from "path";
 import { validateAgentImages } from "../dependencies/image-attachments.js";
 import { acquireSessionLock } from "./session-lock.js";
@@ -658,6 +659,7 @@ export class SessionRuntime {
               this.agentRunNeedsCompletion = true;
               if (preflightSettled) return;
               preflightSettled = true;
+              notifyAcceptedPrompt();
               resolve();
             };
             rejectPreflight = (error) => {

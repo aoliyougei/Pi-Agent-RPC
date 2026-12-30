@@ -5,7 +5,7 @@ in `source/upstream/pi` and the backend packages in `packages/`.
 
 | Component | Version |
 | --- | --- |
-| Project / Agent Server | 0.6.0 |
+| Project / Agent Server | 0.7.0 |
 | Official Pi | 1.11.0 |
 | Contract / wire protocol | 0.1.0 / v1 |
 
@@ -66,6 +66,12 @@ See [the interface and cold-navigation guide](docs/project-session-discovery.md)
 including the shared session-lock requirement for multiple RPC/CLI processes.
 
 ## Upgrade notes
+
+[0.7.0 release notes](docs/releases/0.7.0.md): when the server advertises
+`session-activity-analytics`, request `GET /internal/v1/api/sessions/{id}/analytics?cwd=…`
+on demand for read-only tool and file activity. This covers all branches in one
+session file, not just the current conversation. See the release notes for two
+accepted concurrent-prompt latency risks.
 
 [0.6.0 release notes](docs/releases/0.6.0.md): optional effective chat metadata,
 model availability, full-file usage breakdowns and pending dialog summaries.

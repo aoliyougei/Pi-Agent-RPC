@@ -8,6 +8,7 @@ import type { PushAdapter } from "./routes/push.js";
 import type { ResourceAdapter } from "./routes/resources.js";
 import { AgentEventChannels } from "./routes/events.js";
 import { RequestDeduplicator } from "./runtime/request-dedup.js";
+import { closeIdleActivityWorker } from "./dependencies/session-activity-scan.js";
 
 export interface AgentServer {
   listen(host: string, port: number): Promise<void>;
@@ -53,11 +54,17 @@ export function createAgentServer(options: {
       });
     }),
     address: () => server.address(),
-    beginShutdown: () => { ready = false; },
-    close: () => new Promise((resolve, reject) => {
+    beginShutdown: () => { ready = false; void closeIdleActivityWorker(); },
+    close: async () => {
+      ready = false;
       events.close();
-      if (!server.listening) return resolve();
-      server.close((error) => error ? reject(error) : resolve());
-    }),
+      await Promise.all([
+        closeIdleActivityWorker(),
+        new Promise<void>((resolve, reject) => {
+          if (!server.listening) return resolve();
+          server.close((error) => error ? reject(error) : resolve());
+        }),
+      ]);
+    },
   };
 }

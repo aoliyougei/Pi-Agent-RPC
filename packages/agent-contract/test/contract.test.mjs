@@ -4,6 +4,7 @@ import {
   MAX_JSON_BYTES,
   MAX_TOKEN_BYTES,
   PROTOCOL_VERSION,
+  OPTIONAL_CAPABILITIES,
   REQUIRED_CAPABILITIES,
   agentError,
   parseAgentVersion,
@@ -52,6 +53,13 @@ test("accepts optional project discovery and unknown future capabilities without
   assert.deepEqual(parseAgentVersion(extended), extended);
   assert.deepEqual(parseAgentVersion(validVersion), validVersion);
   assert.equal(REQUIRED_CAPABILITIES.includes("project-session-discovery"), false);
+});
+
+test("session analytics is negotiated without changing v1 requirements", () => {
+  assert.ok(OPTIONAL_CAPABILITIES.includes("session-activity-analytics"));
+  assert.ok(!REQUIRED_CAPABILITIES.includes("session-activity-analytics"));
+  const version = { ...validVersion, capabilities: [...validVersion.capabilities, ...OPTIONAL_CAPABILITIES] };
+  assert.deepEqual(parseAgentVersion(version), version);
 });
 
 test("builds the stable network error envelope", () => {
